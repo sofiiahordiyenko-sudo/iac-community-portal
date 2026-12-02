@@ -1,0 +1,75 @@
+indicator_id,v8_indicator_id,v8_indicator,match,note
+eco_median_household_income,3050101.01,Median household income,Same,
+eco_per_capita_income,3050102.01,Per-capita income,Same,
+eco_poverty_rate,3030401.01,% of population below poverty line,Same,
+eco_unemployment_rate,3060102.01,Unemployed as % of labor force,Same,
+eco_labor_force_participation_rate,3060301.01,Labor force participation rate,Same,
+eco_employment_growth,3060100.01,Job growth rate,Similar,Job growth rate
+eco_business_establishment_density,3020301.01,Establishments per capita / per sq mi,Same,
+eco_business_establishment_growth,3020102.01,Number/rate of new business establishments,Similar,New establishments; V8 also has closings (3020101.01)
+eco_industry_diversity,3020401.01,Herfindahl index of employment across sectors,Similar,Herfindahl index; sector shares at 3020402.01
+eco_total_sales_per_capita,3040201.01,Total taxable retail sales per capita,Same,No ZIP data yet
+inf_housing_cost_burden,3010202.01,% of renter households spending 30% or more of income on gross rent,Similar,V8 splits renters (3010202.01) and owners (3010201.01)
+inf_median_home_value,3010204.01,Median home value,Same,V8 puts this under Economy > Affordability
+inf_median_gross_rent,3010203.01,Median gross rent,Same,V8 puts this under Economy > Affordability
+inf_homeownership_rate,6020301.01,Owner-occupied vs renter-occupied share,Same,
+inf_housing_vacancy_rate,6020201.01,Rental vacancy rate,Similar,V8 has rental vacancy only
+inf_housing_availability_supply,6020201.01,Rental vacancy rate,Similar,Same V8 row as vacancy rate
+inf_broadband_access,6010201.01,% of locations with broadband access,Same,Duplicate of con_high_speed_internet_availability
+inf_water_sewer_infrastructure,6050404.01,Drinking water access (service coverage),Similar,V8 has 12 water and 3 sewer rows; sewer 6050302.01
+inf_road_transportation_infrastructure,6040301.01,Pavement condition index,Similar,"Pavement condition; also road miles 6040302.01, bridges 6040101.01"
+inf_infrastructure_condition_investment,6030204.01,Facility Condition Index (deferred maintenance ÷ replacement value),Similar,Facility Condition Index; capital reinvestment 6030203.01
+edu_high_school_graduation_rate,7010301.01,High school graduation rate,Same,
+edu_postsecondary_educational_attainment,7010100.01,Associate degree attainment,Similar,Associate degree; bachelor's is 7010101.01
+edu_bachelors_degree_or_higher,7010101.01,% with bachelor's degree or higher,Same,
+edu_k_12_academic_proficiency,7010303.01,Math proficiency,Similar,V8 splits math (7010303.01) and reading (7010303.02)
+edu_early_childhood_education_readiness,7010201.01,Kindergarten readiness,Similar,Kindergarten readiness; preschool enrollment 7010202.01
+edu_school_absenteeism,7010700.01,Chronic absence / attendance rate,Same,Moved to Truancy in the Education rewrite
+edu_student_teacher_ratio,7010500.03,Students per teacher,Same,Moved to Enrollment in the Education rewrite
+edu_educational_opportunity_school_access,6030601.01,Schools per school-age child,Similar,Schools per school-age child
+edu_workforce_skill_alignment,3060801.01,Alignment between local job openings and resident skills/credentials,Similar,
+edu_adult_education_lifelong_learning,3060800.01,Adult education participation proxy,Same,
+hhs_life_expectancy,7030300.01,Life expectancy at birth,Same,County data only
+hhs_chronic_disease_prevalence,7030301.01,Chronic disease prevalence,Same,
+hhs_mental_health,7030300.03,Poor mental health days,Similar,Poor mental health days; also 7030200.03 frequent mental distress
+hhs_self_reported_health,7030300.04,Poor physical health days,Similar,Poor physical health days
+hhs_uninsured_rate,7030104.01,% of population uninsured,Same,
+hhs_primary_care_access,7030102.01,Primary care providers per capita,Same,
+hhs_preventable_hospitalizations,7030302.01,Preventable hospitalization rate,Same,
+hhs_substance_abuse_overdose,7030202.01,Substance use treatment access,Similar,Treatment access; V8 has no overdose rate
+hhs_healthcare_provider_availability,7030102.01,Primary care providers per capita,Similar,Overlaps primary care access
+hhs_access_to_human_social_services,7050301.01,% of households receiving SNAP,Similar,SNAP; TANF/WIC is 7050302.01
+saf_violent_crime_rate,7040102.01,Violent crime rate,Same,
+saf_property_crime_rate,7040101.01,Property crime rate,Same,
+saf_homicide_rate,,,None,Not in V8. Could be added next to violent crime
+saf_traffic_fatality_rate,7040301.01,Traffic fatalities per capita,Same,
+saf_emergency_response_time,7040202.01,Police response time,Similar,Police response; fire/EMS is 7040201.01
+saf_perceived_safety,7040100.01,Perceived neighborhood safety,Same,
+saf_local_government_fiscal_health,5010101.01,Bond rating (Moody's / S&P / Fitch credit rating),Similar,Bond rating; V8 has 7 local-finance rows
+saf_government_service_accessibility,6030301.01,"Distance to government offices, DMV, etc.",Similar,Distance to government offices
+saf_civic_participation,1020201.01,Attendance at public meetings,Similar,Attendance at public meetings
+saf_voter_participation,5020101.01,Turnout in local elections,Same,Local elections; national is 5020100.01
+con_broadband_adoption,6010101.01,% of households with a broadband subscription,Same,
+con_high_speed_internet_availability,6010201.01,% of locations with broadband access,Same,Duplicate of inf_broadband_access
+con_average_commute_time,6040201.01,Mean commute time to work,Same,
+con_transportation_access,6040202.01,Households with / without a vehicle,Similar,Households with or without a vehicle
+con_public_transit_access,6040502.01,Transit stops per sq mi,Similar,Transit stops per sq mi
+con_distance_to_healthcare,7030101.01,Median distance to nearest hospital,Same,Distance to nearest hospital
+con_distance_to_grocery_essential_services,7020101.01,% of low-income population with limited access to a supermarket,Similar,Limited access to a supermarket
+con_employment_accessibility,3060701.01,% of workers who work outside their home ZIP,Similar,Workers outside their home ZIP
+con_digital_connectivity,6010301.01,% of households with a computer,Similar,Households with a computer
+con_regional_connectivity_market_access,,,None,Not in V8. Possible freight access item
+ccq_social_connectedness,,,None,Social Capital Atlas; not in V8
+ccq_volunteerism,1020301.01,Volunteerism rate,Same,
+ccq_civic_community_organization_participation,1020101.01,Civic and social organizations per capita,Same,
+ccq_social_trust,5050101.01,Survey-based trust measure,Similar,Survey-based trust
+ccq_social_isolation,2020303.01,% single-person households,Similar,Single-person households
+ccq_residential_stability,2030102.01,% moved in past year,Similar,Moved in the past year
+ccq_community_event_cultural_participation,1010301.01,Count of public cultural programs or events per year,Similar,Cultural programs or events
+ccq_parks_recreation_access,4030202.01,% of residents within 10-min walk of a park,Similar,Within 10-min walk of a park; acreage 4030201.01
+ccq_cultural_heritage_resources,1010401.01,National Register of Historic Places listings per capita,Similar,Historic sites; museums 1010502.01
+ccq_sense_of_belonging_community_satisfaction,,,None,Survey data; not in V8
+pop_population_change,2040201.01,% change in population over time,Same,
+pop_population_balance,,,None,IAC-specific (rural share of a Community); not in V8
+pop_population_size,2040302.01,Total population,Same,
+pop_dominant_landform,,,None,"Proposed for V8, John to decide"

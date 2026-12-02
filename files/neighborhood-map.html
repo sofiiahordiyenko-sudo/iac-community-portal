@@ -437,9 +437,9 @@ function registerMasterIndicators() {
 // ── VIEW STATISTICS structure ────────────────────────────────
 // [{ id, name, items: [{ key, label, enabled, reason }] }]
 // Built from the Indicator Master: the 7 Top-10 components in display order,
-// then Demographics (Population Change, Balance, Size) and Environment
-// (Dominant Landform), placed there per John (7 Nov) until those views move
-// to the Trend master. Every indicator of a component is listed
+// then Demographics and Environment. With the Master loaded the selector
+// follows the 7 V8 components (Emem's Indicator ID; John, 27 Nov 2026),
+// indicators with data first. Every indicator of a component is listed
 // so the full structure is visible; ones without data are shown disabled.
 // Legacy views keep their original keys (income, pop_change, landform, …),
 // so ?indicator= / ?pop=1 deep links keep working.

@@ -1,69 +1,55 @@
 {
  "schema_version": "1.0",
- "generated_at": "2026-11-23T20:10:21+00:00",
+ "generated_at": "2026-12-02T17:20:14+00:00",
  "generated_by": "scripts/build_indicators.py from data/indicators/*.csv - do not edit by hand",
  "components": [
   {
-   "id": "economy",
-   "name": "Economy",
+   "id": "culture",
+   "name": "Culture",
    "display_order": 1,
-   "in_top10_structure": true,
-   "weight": null
-  },
-  {
-   "id": "infrastructure_housing",
-   "name": "Infrastructure & Housing",
-   "display_order": 2,
-   "in_top10_structure": true,
-   "weight": null
-  },
-  {
-   "id": "education",
-   "name": "Education",
-   "display_order": 3,
-   "in_top10_structure": true,
-   "weight": null
-  },
-  {
-   "id": "health_human_services",
-   "name": "Health & Human Services",
-   "display_order": 4,
-   "in_top10_structure": true,
-   "weight": null
-  },
-  {
-   "id": "safety_governance",
-   "name": "Safety & Governance",
-   "display_order": 5,
-   "in_top10_structure": true,
-   "weight": null
-  },
-  {
-   "id": "connectivity_access",
-   "name": "Connectivity & Access",
-   "display_order": 6,
-   "in_top10_structure": true,
-   "weight": null
-  },
-  {
-   "id": "community_culture_qol",
-   "name": "Community, Culture & Quality of Life",
-   "display_order": 7,
    "in_top10_structure": true,
    "weight": null
   },
   {
    "id": "demographics",
    "name": "Demographics",
-   "display_order": 8,
-   "in_top10_structure": false,
+   "display_order": 2,
+   "in_top10_structure": true,
+   "weight": null
+  },
+  {
+   "id": "economy",
+   "name": "Economy",
+   "display_order": 3,
+   "in_top10_structure": true,
    "weight": null
   },
   {
    "id": "environment",
    "name": "Environment",
-   "display_order": 9,
-   "in_top10_structure": false,
+   "display_order": 4,
+   "in_top10_structure": true,
+   "weight": null
+  },
+  {
+   "id": "governance",
+   "name": "Governance",
+   "display_order": 5,
+   "in_top10_structure": true,
+   "weight": null
+  },
+  {
+   "id": "infrastructure",
+   "name": "Infrastructure",
+   "display_order": 6,
+   "in_top10_structure": true,
+   "weight": null
+  },
+  {
+   "id": "services",
+   "name": "Services",
+   "display_order": 7,
+   "in_top10_structure": true,
    "weight": null
   }
  ],
@@ -342,7 +328,7 @@
    "level": "indicator",
    "parent_id": null,
    "component_id": "economy",
-   "priority_rank": 2,
+   "priority_rank": 6,
    "name": "Per Capita Income",
    "short_label": "Per Capita Income",
    "status": "defined",
@@ -397,7 +383,7 @@
    "level": "indicator",
    "parent_id": null,
    "component_id": "economy",
-   "priority_rank": 3,
+   "priority_rank": 2,
    "name": "Poverty Rate",
    "short_label": "Poverty Rate",
    "status": "published",
@@ -448,7 +434,7 @@
    "level": "indicator",
    "parent_id": null,
    "component_id": "economy",
-   "priority_rank": 4,
+   "priority_rank": 3,
    "name": "Unemployment Rate",
    "short_label": "Unemployment Rate",
    "status": "published",
@@ -499,7 +485,7 @@
    "level": "indicator",
    "parent_id": null,
    "component_id": "economy",
-   "priority_rank": 5,
+   "priority_rank": 4,
    "name": "Labor Force Participation Rate",
    "short_label": "Labor Force Participation",
    "status": "published",
@@ -548,7 +534,7 @@
    "level": "indicator",
    "parent_id": null,
    "component_id": "economy",
-   "priority_rank": 6,
+   "priority_rank": 9,
    "name": "Employment Growth",
    "short_label": "Employment Growth",
    "status": "planned",
@@ -593,7 +579,7 @@
    "level": "indicator",
    "parent_id": null,
    "component_id": "economy",
-   "priority_rank": 7,
+   "priority_rank": 10,
    "name": "Business Establishment Density",
    "short_label": "Business Establishment Density",
    "status": "planned",
@@ -638,7 +624,7 @@
    "level": "indicator",
    "parent_id": null,
    "component_id": "economy",
-   "priority_rank": 8,
+   "priority_rank": 12,
    "name": "Business Establishment Growth",
    "short_label": "Business Establishment Growth",
    "status": "planned",
@@ -683,7 +669,7 @@
    "level": "indicator",
    "parent_id": null,
    "component_id": "economy",
-   "priority_rank": 9,
+   "priority_rank": 13,
    "name": "Industry Diversity",
    "short_label": "Industry Diversity",
    "status": "planned",
@@ -728,7 +714,7 @@
    "level": "indicator",
    "parent_id": null,
    "component_id": "economy",
-   "priority_rank": 10,
+   "priority_rank": 15,
    "name": "Total Sales per Capita",
    "short_label": "Total Sales per Capita",
    "status": "planned",
@@ -772,8 +758,8 @@
    "id": "inf_housing_cost_burden",
    "level": "indicator",
    "parent_id": null,
-   "component_id": "infrastructure_housing",
-   "priority_rank": 1,
+   "component_id": "economy",
+   "priority_rank": 5,
    "name": "Housing Cost Burden",
    "short_label": "Housing Cost Burden",
    "status": "defined",
@@ -809,7 +795,7 @@
    "weight": null,
    "binding": {
     "type": "values_file",
-    "values_file": "values/infrastructure_housing.json"
+    "values_file": "values/economy.json"
    },
    "research": {
     "indicator": null,
@@ -827,8 +813,8 @@
    "id": "inf_median_home_value",
    "level": "indicator",
    "parent_id": null,
-   "component_id": "infrastructure_housing",
-   "priority_rank": 2,
+   "component_id": "economy",
+   "priority_rank": 7,
    "name": "Median Home Value",
    "short_label": "Median Home Value",
    "status": "defined",
@@ -864,7 +850,7 @@
    "weight": null,
    "binding": {
     "type": "values_file",
-    "values_file": "values/infrastructure_housing.json"
+    "values_file": "values/economy.json"
    },
    "research": {
     "indicator": null,
@@ -882,8 +868,8 @@
    "id": "inf_median_gross_rent",
    "level": "indicator",
    "parent_id": null,
-   "component_id": "infrastructure_housing",
-   "priority_rank": 3,
+   "component_id": "economy",
+   "priority_rank": 8,
    "name": "Median Gross Rent",
    "short_label": "Median Gross Rent",
    "status": "defined",
@@ -919,7 +905,7 @@
    "weight": null,
    "binding": {
     "type": "values_file",
-    "values_file": "values/infrastructure_housing.json"
+    "values_file": "values/economy.json"
    },
    "research": {
     "indicator": null,
@@ -937,8 +923,8 @@
    "id": "inf_homeownership_rate",
    "level": "indicator",
    "parent_id": null,
-   "component_id": "infrastructure_housing",
-   "priority_rank": 4,
+   "component_id": "infrastructure",
+   "priority_rank": 5,
    "name": "Homeownership Rate",
    "short_label": "Homeownership Rate",
    "status": "planned",
@@ -964,7 +950,7 @@
    "weight": null,
    "binding": {
     "type": "values_file",
-    "values_file": "values/infrastructure_housing.json"
+    "values_file": "values/infrastructure.json"
    },
    "research": {
     "indicator": null,
@@ -982,8 +968,8 @@
    "id": "inf_housing_vacancy_rate",
    "level": "indicator",
    "parent_id": null,
-   "component_id": "infrastructure_housing",
-   "priority_rank": 5,
+   "component_id": "infrastructure",
+   "priority_rank": 7,
    "name": "Housing Vacancy Rate",
    "short_label": "Housing Vacancy Rate",
    "status": "planned",
@@ -1009,7 +995,7 @@
    "weight": null,
    "binding": {
     "type": "values_file",
-    "values_file": "values/infrastructure_housing.json"
+    "values_file": "values/infrastructure.json"
    },
    "research": {
     "indicator": null,
@@ -1027,8 +1013,8 @@
    "id": "inf_housing_availability_supply",
    "level": "indicator",
    "parent_id": null,
-   "component_id": "infrastructure_housing",
-   "priority_rank": 6,
+   "component_id": "infrastructure",
+   "priority_rank": 8,
    "name": "Housing Availability / Supply",
    "short_label": "Housing Availability / Supply",
    "status": "planned",
@@ -1054,7 +1040,7 @@
    "weight": null,
    "binding": {
     "type": "values_file",
-    "values_file": "values/infrastructure_housing.json"
+    "values_file": "values/infrastructure.json"
    },
    "research": {
     "indicator": null,
@@ -1072,8 +1058,8 @@
    "id": "inf_broadband_access",
    "level": "indicator",
    "parent_id": null,
-   "component_id": "infrastructure_housing",
-   "priority_rank": 7,
+   "component_id": "infrastructure",
+   "priority_rank": 9,
    "name": "Broadband Access",
    "short_label": "Broadband Access",
    "status": "planned",
@@ -1099,7 +1085,7 @@
    "weight": null,
    "binding": {
     "type": "values_file",
-    "values_file": "values/infrastructure_housing.json"
+    "values_file": "values/infrastructure.json"
    },
    "research": {
     "indicator": null,
@@ -1117,8 +1103,8 @@
    "id": "inf_water_sewer_infrastructure",
    "level": "indicator",
    "parent_id": null,
-   "component_id": "infrastructure_housing",
-   "priority_rank": 8,
+   "component_id": "infrastructure",
+   "priority_rank": 11,
    "name": "Water & Sewer Infrastructure",
    "short_label": "Water & Sewer Infrastructure",
    "status": "planned",
@@ -1144,7 +1130,7 @@
    "weight": null,
    "binding": {
     "type": "values_file",
-    "values_file": "values/infrastructure_housing.json"
+    "values_file": "values/infrastructure.json"
    },
    "research": {
     "indicator": null,
@@ -1162,8 +1148,8 @@
    "id": "inf_road_transportation_infrastructure",
    "level": "indicator",
    "parent_id": null,
-   "component_id": "infrastructure_housing",
-   "priority_rank": 9,
+   "component_id": "infrastructure",
+   "priority_rank": 14,
    "name": "Road / Transportation Infrastructure",
    "short_label": "Road / Transportation Infrastructure",
    "status": "planned",
@@ -1189,7 +1175,7 @@
    "weight": null,
    "binding": {
     "type": "values_file",
-    "values_file": "values/infrastructure_housing.json"
+    "values_file": "values/infrastructure.json"
    },
    "research": {
     "indicator": null,
@@ -1207,8 +1193,8 @@
    "id": "inf_infrastructure_condition_investment",
    "level": "indicator",
    "parent_id": null,
-   "component_id": "infrastructure_housing",
-   "priority_rank": 10,
+   "component_id": "infrastructure",
+   "priority_rank": 16,
    "name": "Infrastructure Condition / Investment",
    "short_label": "Infrastructure Condition / Investment",
    "status": "planned",
@@ -1234,7 +1220,7 @@
    "weight": null,
    "binding": {
     "type": "values_file",
-    "values_file": "values/infrastructure_housing.json"
+    "values_file": "values/infrastructure.json"
    },
    "research": {
     "indicator": null,
@@ -1252,7 +1238,7 @@
    "id": "edu_high_school_graduation_rate",
    "level": "indicator",
    "parent_id": null,
-   "component_id": "education",
+   "component_id": "services",
    "priority_rank": 1,
    "name": "High School Graduation Rate",
    "short_label": "HS Graduation Rate",
@@ -1289,7 +1275,7 @@
    "weight": null,
    "binding": {
     "type": "values_file",
-    "values_file": "values/education.json"
+    "values_file": "values/services.json"
    },
    "research": {
     "indicator": "4-Year Graduation Rate",
@@ -1307,8 +1293,8 @@
    "id": "edu_postsecondary_educational_attainment",
    "level": "indicator",
    "parent_id": null,
-   "component_id": "education",
-   "priority_rank": 2,
+   "component_id": "services",
+   "priority_rank": 4,
    "name": "Postsecondary Educational Attainment",
    "short_label": "Postsecondary Attainment",
    "status": "defined",
@@ -1344,7 +1330,7 @@
    "weight": null,
    "binding": {
     "type": "values_file",
-    "values_file": "values/education.json"
+    "values_file": "values/services.json"
    },
    "research": {
     "indicator": null,
@@ -1362,8 +1348,8 @@
    "id": "edu_bachelors_degree_or_higher",
    "level": "indicator",
    "parent_id": null,
-   "component_id": "education",
-   "priority_rank": 3,
+   "component_id": "services",
+   "priority_rank": 7,
    "name": "Bachelor's Degree or Higher",
    "short_label": "Bachelor's or Higher",
    "status": "defined",
@@ -1399,7 +1385,7 @@
    "weight": null,
    "binding": {
     "type": "values_file",
-    "values_file": "values/education.json"
+    "values_file": "values/services.json"
    },
    "research": {
     "indicator": null,
@@ -1417,8 +1403,8 @@
    "id": "edu_k_12_academic_proficiency",
    "level": "indicator",
    "parent_id": null,
-   "component_id": "education",
-   "priority_rank": 4,
+   "component_id": "services",
+   "priority_rank": 10,
    "name": "K–12 Academic Proficiency",
    "short_label": "K–12 Proficiency",
    "status": "defined",
@@ -1453,7 +1439,7 @@
    "weight": null,
    "binding": {
     "type": "values_file",
-    "values_file": "values/education.json"
+    "values_file": "values/services.json"
    },
    "research": {
     "indicator": "Reading / ELA + Math",
@@ -1471,8 +1457,8 @@
    "id": "edu_early_childhood_education_readiness",
    "level": "indicator",
    "parent_id": null,
-   "component_id": "education",
-   "priority_rank": 5,
+   "component_id": "services",
+   "priority_rank": 14,
    "name": "Early Childhood Education / Readiness",
    "short_label": "Early Childhood Education / Readiness",
    "status": "planned",
@@ -1498,7 +1484,7 @@
    "weight": null,
    "binding": {
     "type": "values_file",
-    "values_file": "values/education.json"
+    "values_file": "values/services.json"
    },
    "research": {
     "indicator": null,
@@ -1516,8 +1502,8 @@
    "id": "edu_school_absenteeism",
    "level": "indicator",
    "parent_id": null,
-   "component_id": "education",
-   "priority_rank": 6,
+   "component_id": "services",
+   "priority_rank": 11,
    "name": "School Absenteeism",
    "short_label": "Chronic Absenteeism",
    "status": "defined",
@@ -1552,7 +1538,7 @@
    "weight": null,
    "binding": {
     "type": "values_file",
-    "values_file": "values/education.json"
+    "values_file": "values/services.json"
    },
    "research": {
     "indicator": "Attendance / Chronic Absence",
@@ -1570,8 +1556,8 @@
    "id": "edu_student_teacher_ratio",
    "level": "indicator",
    "parent_id": null,
-   "component_id": "education",
-   "priority_rank": 7,
+   "component_id": "services",
+   "priority_rank": 21,
    "name": "Student–Teacher Ratio",
    "short_label": "Student–Teacher Ratio",
    "status": "planned",
@@ -1597,7 +1583,7 @@
    "weight": null,
    "binding": {
     "type": "values_file",
-    "values_file": "values/education.json"
+    "values_file": "values/services.json"
    },
    "research": {
     "indicator": null,
@@ -1615,8 +1601,8 @@
    "id": "edu_educational_opportunity_school_access",
    "level": "indicator",
    "parent_id": null,
-   "component_id": "education",
-   "priority_rank": 8,
+   "component_id": "infrastructure",
+   "priority_rank": 10,
    "name": "Educational Opportunity / School Access",
    "short_label": "Educational Opportunity / School Access",
    "status": "planned",
@@ -1642,7 +1628,7 @@
    "weight": null,
    "binding": {
     "type": "values_file",
-    "values_file": "values/education.json"
+    "values_file": "values/infrastructure.json"
    },
    "research": {
     "indicator": null,
@@ -1660,8 +1646,8 @@
    "id": "edu_workforce_skill_alignment",
    "level": "indicator",
    "parent_id": null,
-   "component_id": "education",
-   "priority_rank": 9,
+   "component_id": "economy",
+   "priority_rank": 14,
    "name": "Workforce Skill Alignment",
    "short_label": "Workforce Skill Alignment",
    "status": "planned",
@@ -1687,7 +1673,7 @@
    "weight": null,
    "binding": {
     "type": "values_file",
-    "values_file": "values/education.json"
+    "values_file": "values/economy.json"
    },
    "research": {
     "indicator": null,
@@ -1705,8 +1691,8 @@
    "id": "edu_adult_education_lifelong_learning",
    "level": "indicator",
    "parent_id": null,
-   "component_id": "education",
-   "priority_rank": 10,
+   "component_id": "economy",
+   "priority_rank": 16,
    "name": "Adult Education / Lifelong Learning",
    "short_label": "Adult Education / Lifelong Learning",
    "status": "planned",
@@ -1732,7 +1718,7 @@
    "weight": null,
    "binding": {
     "type": "values_file",
-    "values_file": "values/education.json"
+    "values_file": "values/economy.json"
    },
    "research": {
     "indicator": null,
@@ -1750,8 +1736,8 @@
    "id": "hhs_life_expectancy",
    "level": "indicator",
    "parent_id": null,
-   "component_id": "health_human_services",
-   "priority_rank": 1,
+   "component_id": "services",
+   "priority_rank": 2,
    "name": "Life Expectancy",
    "short_label": "Life Expectancy",
    "status": "defined",
@@ -1785,7 +1771,7 @@
    "weight": null,
    "binding": {
     "type": "values_file",
-    "values_file": "values/health_human_services.json"
+    "values_file": "values/services.json"
    },
    "research": {
     "indicator": null,
@@ -1803,8 +1789,8 @@
    "id": "hhs_chronic_disease_prevalence",
    "level": "indicator",
    "parent_id": null,
-   "component_id": "health_human_services",
-   "priority_rank": 2,
+   "component_id": "services",
+   "priority_rank": 5,
    "name": "Chronic Disease Prevalence",
    "short_label": "Chronic Disease",
    "status": "defined",
@@ -1838,7 +1824,7 @@
    "weight": null,
    "binding": {
     "type": "values_file",
-    "values_file": "values/health_human_services.json"
+    "values_file": "values/services.json"
    },
    "research": {
     "indicator": null,
@@ -1856,8 +1842,8 @@
    "id": "hhs_mental_health",
    "level": "indicator",
    "parent_id": null,
-   "component_id": "health_human_services",
-   "priority_rank": 3,
+   "component_id": "services",
+   "priority_rank": 8,
    "name": "Mental Health",
    "short_label": "Mental Distress",
    "status": "defined",
@@ -1891,7 +1877,7 @@
    "weight": null,
    "binding": {
     "type": "values_file",
-    "values_file": "values/health_human_services.json"
+    "values_file": "values/services.json"
    },
    "research": {
     "indicator": null,
@@ -1909,8 +1895,8 @@
    "id": "hhs_self_reported_health",
    "level": "indicator",
    "parent_id": null,
-   "component_id": "health_human_services",
-   "priority_rank": 4,
+   "component_id": "services",
+   "priority_rank": 12,
    "name": "Self-Reported Health",
    "short_label": "Self-Reported Health",
    "status": "planned",
@@ -1936,7 +1922,7 @@
    "weight": null,
    "binding": {
     "type": "values_file",
-    "values_file": "values/health_human_services.json"
+    "values_file": "values/services.json"
    },
    "research": {
     "indicator": null,
@@ -1954,8 +1940,8 @@
    "id": "hhs_uninsured_rate",
    "level": "indicator",
    "parent_id": null,
-   "component_id": "health_human_services",
-   "priority_rank": 5,
+   "component_id": "services",
+   "priority_rank": 15,
    "name": "Uninsured Rate",
    "short_label": "Uninsured Rate",
    "status": "planned",
@@ -1981,7 +1967,7 @@
    "weight": null,
    "binding": {
     "type": "values_file",
-    "values_file": "values/health_human_services.json"
+    "values_file": "values/services.json"
    },
    "research": {
     "indicator": null,
@@ -1999,8 +1985,8 @@
    "id": "hhs_primary_care_access",
    "level": "indicator",
    "parent_id": null,
-   "component_id": "health_human_services",
-   "priority_rank": 6,
+   "component_id": "services",
+   "priority_rank": 18,
    "name": "Primary Care Access",
    "short_label": "Primary Care Access",
    "status": "planned",
@@ -2026,7 +2012,7 @@
    "weight": null,
    "binding": {
     "type": "values_file",
-    "values_file": "values/health_human_services.json"
+    "values_file": "values/services.json"
    },
    "research": {
     "indicator": null,
@@ -2044,8 +2030,8 @@
    "id": "hhs_preventable_hospitalizations",
    "level": "indicator",
    "parent_id": null,
-   "component_id": "health_human_services",
-   "priority_rank": 7,
+   "component_id": "services",
+   "priority_rank": 22,
    "name": "Preventable Hospitalizations",
    "short_label": "Preventable Hospitalizations",
    "status": "planned",
@@ -2071,7 +2057,7 @@
    "weight": null,
    "binding": {
     "type": "values_file",
-    "values_file": "values/health_human_services.json"
+    "values_file": "values/services.json"
    },
    "research": {
     "indicator": null,
@@ -2089,8 +2075,8 @@
    "id": "hhs_substance_abuse_overdose",
    "level": "indicator",
    "parent_id": null,
-   "component_id": "health_human_services",
-   "priority_rank": 8,
+   "component_id": "services",
+   "priority_rank": 23,
    "name": "Substance Abuse / Overdose",
    "short_label": "Substance Abuse / Overdose",
    "status": "planned",
@@ -2116,7 +2102,7 @@
    "weight": null,
    "binding": {
     "type": "values_file",
-    "values_file": "values/health_human_services.json"
+    "values_file": "values/services.json"
    },
    "research": {
     "indicator": null,
@@ -2134,8 +2120,8 @@
    "id": "hhs_healthcare_provider_availability",
    "level": "indicator",
    "parent_id": null,
-   "component_id": "health_human_services",
-   "priority_rank": 9,
+   "component_id": "services",
+   "priority_rank": 24,
    "name": "Healthcare Provider Availability",
    "short_label": "Healthcare Provider Availability",
    "status": "planned",
@@ -2161,7 +2147,7 @@
    "weight": null,
    "binding": {
     "type": "values_file",
-    "values_file": "values/health_human_services.json"
+    "values_file": "values/services.json"
    },
    "research": {
     "indicator": null,
@@ -2179,8 +2165,8 @@
    "id": "hhs_access_to_human_social_services",
    "level": "indicator",
    "parent_id": null,
-   "component_id": "health_human_services",
-   "priority_rank": 10,
+   "component_id": "services",
+   "priority_rank": 25,
    "name": "Access to Human / Social Services",
    "short_label": "Access to Human / Social Services",
    "status": "planned",
@@ -2206,7 +2192,7 @@
    "weight": null,
    "binding": {
     "type": "values_file",
-    "values_file": "values/health_human_services.json"
+    "values_file": "values/services.json"
    },
    "research": {
     "indicator": null,
@@ -2224,8 +2210,8 @@
    "id": "saf_violent_crime_rate",
    "level": "indicator",
    "parent_id": null,
-   "component_id": "safety_governance",
-   "priority_rank": 1,
+   "component_id": "services",
+   "priority_rank": 3,
    "name": "Violent Crime Rate",
    "short_label": "Violent Crime Rate",
    "status": "defined",
@@ -2259,7 +2245,7 @@
    "weight": null,
    "binding": {
     "type": "values_file",
-    "values_file": "values/safety_governance.json"
+    "values_file": "values/services.json"
    },
    "research": {
     "indicator": null,
@@ -2277,8 +2263,8 @@
    "id": "saf_property_crime_rate",
    "level": "indicator",
    "parent_id": null,
-   "component_id": "safety_governance",
-   "priority_rank": 2,
+   "component_id": "services",
+   "priority_rank": 6,
    "name": "Property Crime Rate",
    "short_label": "Property Crime Rate",
    "status": "defined",
@@ -2312,7 +2298,7 @@
    "weight": null,
    "binding": {
     "type": "values_file",
-    "values_file": "values/safety_governance.json"
+    "values_file": "values/services.json"
    },
    "research": {
     "indicator": null,
@@ -2330,8 +2316,8 @@
    "id": "saf_homicide_rate",
    "level": "indicator",
    "parent_id": null,
-   "component_id": "safety_governance",
-   "priority_rank": 3,
+   "component_id": "services",
+   "priority_rank": 9,
    "name": "Homicide Rate",
    "short_label": "Homicide Rate",
    "status": "defined",
@@ -2365,7 +2351,7 @@
    "weight": null,
    "binding": {
     "type": "values_file",
-    "values_file": "values/safety_governance.json"
+    "values_file": "values/services.json"
    },
    "research": {
     "indicator": null,
@@ -2383,8 +2369,8 @@
    "id": "saf_traffic_fatality_rate",
    "level": "indicator",
    "parent_id": null,
-   "component_id": "safety_governance",
-   "priority_rank": 4,
+   "component_id": "services",
+   "priority_rank": 13,
    "name": "Traffic Fatality Rate",
    "short_label": "Traffic Fatality Rate",
    "status": "planned",
@@ -2410,7 +2396,7 @@
    "weight": null,
    "binding": {
     "type": "values_file",
-    "values_file": "values/safety_governance.json"
+    "values_file": "values/services.json"
    },
    "research": {
     "indicator": null,
@@ -2428,8 +2414,8 @@
    "id": "saf_emergency_response_time",
    "level": "indicator",
    "parent_id": null,
-   "component_id": "safety_governance",
-   "priority_rank": 5,
+   "component_id": "services",
+   "priority_rank": 16,
    "name": "Emergency Response Time",
    "short_label": "Emergency Response Time",
    "status": "planned",
@@ -2455,7 +2441,7 @@
    "weight": null,
    "binding": {
     "type": "values_file",
-    "values_file": "values/safety_governance.json"
+    "values_file": "values/services.json"
    },
    "research": {
     "indicator": null,
@@ -2473,8 +2459,8 @@
    "id": "saf_perceived_safety",
    "level": "indicator",
    "parent_id": null,
-   "component_id": "safety_governance",
-   "priority_rank": 6,
+   "component_id": "services",
+   "priority_rank": 19,
    "name": "Perceived Safety",
    "short_label": "Perceived Safety",
    "status": "planned",
@@ -2500,7 +2486,7 @@
    "weight": null,
    "binding": {
     "type": "values_file",
-    "values_file": "values/safety_governance.json"
+    "values_file": "values/services.json"
    },
    "research": {
     "indicator": null,
@@ -2518,8 +2504,8 @@
    "id": "saf_local_government_fiscal_health",
    "level": "indicator",
    "parent_id": null,
-   "component_id": "safety_governance",
-   "priority_rank": 7,
+   "component_id": "governance",
+   "priority_rank": 2,
    "name": "Local Government Fiscal Health",
    "short_label": "Local Government Fiscal Health",
    "status": "planned",
@@ -2545,7 +2531,7 @@
    "weight": null,
    "binding": {
     "type": "values_file",
-    "values_file": "values/safety_governance.json"
+    "values_file": "values/governance.json"
    },
    "research": {
     "indicator": null,
@@ -2563,8 +2549,8 @@
    "id": "saf_government_service_accessibility",
    "level": "indicator",
    "parent_id": null,
-   "component_id": "safety_governance",
-   "priority_rank": 8,
+   "component_id": "infrastructure",
+   "priority_rank": 12,
    "name": "Government Service Accessibility",
    "short_label": "Government Service Accessibility",
    "status": "planned",
@@ -2590,7 +2576,7 @@
    "weight": null,
    "binding": {
     "type": "values_file",
-    "values_file": "values/safety_governance.json"
+    "values_file": "values/infrastructure.json"
    },
    "research": {
     "indicator": null,
@@ -2608,8 +2594,8 @@
    "id": "saf_civic_participation",
    "level": "indicator",
    "parent_id": null,
-   "component_id": "safety_governance",
-   "priority_rank": 9,
+   "component_id": "culture",
+   "priority_rank": 6,
    "name": "Civic Participation",
    "short_label": "Civic Participation",
    "status": "planned",
@@ -2635,7 +2621,7 @@
    "weight": null,
    "binding": {
     "type": "values_file",
-    "values_file": "values/safety_governance.json"
+    "values_file": "values/culture.json"
    },
    "research": {
     "indicator": null,
@@ -2653,8 +2639,8 @@
    "id": "saf_voter_participation",
    "level": "indicator",
    "parent_id": null,
-   "component_id": "safety_governance",
-   "priority_rank": 10,
+   "component_id": "governance",
+   "priority_rank": 3,
    "name": "Voter Participation",
    "short_label": "Voter Participation",
    "status": "planned",
@@ -2680,7 +2666,7 @@
    "weight": null,
    "binding": {
     "type": "values_file",
-    "values_file": "values/safety_governance.json"
+    "values_file": "values/governance.json"
    },
    "research": {
     "indicator": null,
@@ -2698,7 +2684,7 @@
    "id": "con_broadband_adoption",
    "level": "indicator",
    "parent_id": null,
-   "component_id": "connectivity_access",
+   "component_id": "infrastructure",
    "priority_rank": 1,
    "name": "Broadband Adoption",
    "short_label": "Broadband Adoption",
@@ -2734,7 +2720,7 @@
    "weight": null,
    "binding": {
     "type": "values_file",
-    "values_file": "values/connectivity_access.json"
+    "values_file": "values/infrastructure.json"
    },
    "research": {
     "indicator": null,
@@ -2752,7 +2738,7 @@
    "id": "con_high_speed_internet_availability",
    "level": "indicator",
    "parent_id": null,
-   "component_id": "connectivity_access",
+   "component_id": "infrastructure",
    "priority_rank": 2,
    "name": "High-Speed Internet Availability",
    "short_label": "High-Speed Internet",
@@ -2787,7 +2773,7 @@
    "weight": null,
    "binding": {
     "type": "values_file",
-    "values_file": "values/connectivity_access.json"
+    "values_file": "values/infrastructure.json"
    },
    "research": {
     "indicator": null,
@@ -2805,7 +2791,7 @@
    "id": "con_average_commute_time",
    "level": "indicator",
    "parent_id": null,
-   "component_id": "connectivity_access",
+   "component_id": "infrastructure",
    "priority_rank": 3,
    "name": "Average Commute Time",
    "short_label": "Average Commute Time",
@@ -2842,7 +2828,7 @@
    "weight": null,
    "binding": {
     "type": "values_file",
-    "values_file": "values/connectivity_access.json"
+    "values_file": "values/infrastructure.json"
    },
    "research": {
     "indicator": null,
@@ -2860,7 +2846,7 @@
    "id": "con_transportation_access",
    "level": "indicator",
    "parent_id": null,
-   "component_id": "connectivity_access",
+   "component_id": "infrastructure",
    "priority_rank": 4,
    "name": "Transportation Access",
    "short_label": "Transportation Access",
@@ -2887,7 +2873,7 @@
    "weight": null,
    "binding": {
     "type": "values_file",
-    "values_file": "values/connectivity_access.json"
+    "values_file": "values/infrastructure.json"
    },
    "research": {
     "indicator": null,
@@ -2905,8 +2891,8 @@
    "id": "con_public_transit_access",
    "level": "indicator",
    "parent_id": null,
-   "component_id": "connectivity_access",
-   "priority_rank": 5,
+   "component_id": "infrastructure",
+   "priority_rank": 6,
    "name": "Public Transit Access",
    "short_label": "Public Transit Access",
    "status": "planned",
@@ -2932,7 +2918,7 @@
    "weight": null,
    "binding": {
     "type": "values_file",
-    "values_file": "values/connectivity_access.json"
+    "values_file": "values/infrastructure.json"
    },
    "research": {
     "indicator": null,
@@ -2950,8 +2936,8 @@
    "id": "con_distance_to_healthcare",
    "level": "indicator",
    "parent_id": null,
-   "component_id": "connectivity_access",
-   "priority_rank": 6,
+   "component_id": "services",
+   "priority_rank": 17,
    "name": "Distance to Healthcare",
    "short_label": "Distance to Healthcare",
    "status": "planned",
@@ -2977,7 +2963,7 @@
    "weight": null,
    "binding": {
     "type": "values_file",
-    "values_file": "values/connectivity_access.json"
+    "values_file": "values/services.json"
    },
    "research": {
     "indicator": null,
@@ -2995,8 +2981,8 @@
    "id": "con_distance_to_grocery_essential_services",
    "level": "indicator",
    "parent_id": null,
-   "component_id": "connectivity_access",
-   "priority_rank": 7,
+   "component_id": "services",
+   "priority_rank": 20,
    "name": "Distance to Grocery / Essential Services",
    "short_label": "Distance to Grocery / Essential Services",
    "status": "planned",
@@ -3022,7 +3008,7 @@
    "weight": null,
    "binding": {
     "type": "values_file",
-    "values_file": "values/connectivity_access.json"
+    "values_file": "values/services.json"
    },
    "research": {
     "indicator": null,
@@ -3040,8 +3026,8 @@
    "id": "con_employment_accessibility",
    "level": "indicator",
    "parent_id": null,
-   "component_id": "connectivity_access",
-   "priority_rank": 8,
+   "component_id": "economy",
+   "priority_rank": 11,
    "name": "Employment Accessibility",
    "short_label": "Employment Accessibility",
    "status": "planned",
@@ -3067,7 +3053,7 @@
    "weight": null,
    "binding": {
     "type": "values_file",
-    "values_file": "values/connectivity_access.json"
+    "values_file": "values/economy.json"
    },
    "research": {
     "indicator": null,
@@ -3085,8 +3071,8 @@
    "id": "con_digital_connectivity",
    "level": "indicator",
    "parent_id": null,
-   "component_id": "connectivity_access",
-   "priority_rank": 9,
+   "component_id": "infrastructure",
+   "priority_rank": 13,
    "name": "Digital Connectivity",
    "short_label": "Digital Connectivity",
    "status": "planned",
@@ -3112,7 +3098,7 @@
    "weight": null,
    "binding": {
     "type": "values_file",
-    "values_file": "values/connectivity_access.json"
+    "values_file": "values/infrastructure.json"
    },
    "research": {
     "indicator": null,
@@ -3130,8 +3116,8 @@
    "id": "con_regional_connectivity_market_access",
    "level": "indicator",
    "parent_id": null,
-   "component_id": "connectivity_access",
-   "priority_rank": 10,
+   "component_id": "infrastructure",
+   "priority_rank": 15,
    "name": "Regional Connectivity / Market Access",
    "short_label": "Regional Connectivity / Market Access",
    "status": "planned",
@@ -3157,7 +3143,7 @@
    "weight": null,
    "binding": {
     "type": "values_file",
-    "values_file": "values/connectivity_access.json"
+    "values_file": "values/infrastructure.json"
    },
    "research": {
     "indicator": null,
@@ -3175,7 +3161,7 @@
    "id": "ccq_social_connectedness",
    "level": "indicator",
    "parent_id": null,
-   "component_id": "community_culture_qol",
+   "component_id": "culture",
    "priority_rank": 1,
    "name": "Social Connectedness",
    "short_label": "Social Connectedness",
@@ -3210,7 +3196,7 @@
    "weight": null,
    "binding": {
     "type": "values_file",
-    "values_file": "values/community_culture_qol.json"
+    "values_file": "values/culture.json"
    },
    "research": {
     "indicator": null,
@@ -3228,7 +3214,7 @@
    "id": "ccq_volunteerism",
    "level": "indicator",
    "parent_id": null,
-   "component_id": "community_culture_qol",
+   "component_id": "culture",
    "priority_rank": 2,
    "name": "Volunteerism",
    "short_label": "Volunteerism",
@@ -3263,7 +3249,7 @@
    "weight": null,
    "binding": {
     "type": "values_file",
-    "values_file": "values/community_culture_qol.json"
+    "values_file": "values/culture.json"
    },
    "research": {
     "indicator": null,
@@ -3281,7 +3267,7 @@
    "id": "ccq_civic_community_organization_participation",
    "level": "indicator",
    "parent_id": null,
-   "component_id": "community_culture_qol",
+   "component_id": "culture",
    "priority_rank": 3,
    "name": "Civic / Community Organization Participation",
    "short_label": "Civic Organizations",
@@ -3316,7 +3302,7 @@
    "weight": null,
    "binding": {
     "type": "values_file",
-    "values_file": "values/community_culture_qol.json"
+    "values_file": "values/culture.json"
    },
    "research": {
     "indicator": null,
@@ -3334,8 +3320,8 @@
    "id": "ccq_social_trust",
    "level": "indicator",
    "parent_id": null,
-   "component_id": "community_culture_qol",
-   "priority_rank": 4,
+   "component_id": "governance",
+   "priority_rank": 1,
    "name": "Social Trust",
    "short_label": "Social Trust",
    "status": "planned",
@@ -3361,7 +3347,7 @@
    "weight": null,
    "binding": {
     "type": "values_file",
-    "values_file": "values/community_culture_qol.json"
+    "values_file": "values/governance.json"
    },
    "research": {
     "indicator": null,
@@ -3379,8 +3365,8 @@
    "id": "ccq_social_isolation",
    "level": "indicator",
    "parent_id": null,
-   "component_id": "community_culture_qol",
-   "priority_rank": 5,
+   "component_id": "demographics",
+   "priority_rank": 4,
    "name": "Social Isolation",
    "short_label": "Social Isolation",
    "status": "planned",
@@ -3406,7 +3392,7 @@
    "weight": null,
    "binding": {
     "type": "values_file",
-    "values_file": "values/community_culture_qol.json"
+    "values_file": "values/demographics.json"
    },
    "research": {
     "indicator": null,
@@ -3424,8 +3410,8 @@
    "id": "ccq_residential_stability",
    "level": "indicator",
    "parent_id": null,
-   "component_id": "community_culture_qol",
-   "priority_rank": 6,
+   "component_id": "demographics",
+   "priority_rank": 5,
    "name": "Residential Stability",
    "short_label": "Residential Stability",
    "status": "planned",
@@ -3451,7 +3437,7 @@
    "weight": null,
    "binding": {
     "type": "values_file",
-    "values_file": "values/community_culture_qol.json"
+    "values_file": "values/demographics.json"
    },
    "research": {
     "indicator": null,
@@ -3469,8 +3455,8 @@
    "id": "ccq_community_event_cultural_participation",
    "level": "indicator",
    "parent_id": null,
-   "component_id": "community_culture_qol",
-   "priority_rank": 7,
+   "component_id": "culture",
+   "priority_rank": 4,
    "name": "Community Event / Cultural Participation",
    "short_label": "Community Event / Cultural Participation",
    "status": "planned",
@@ -3496,7 +3482,7 @@
    "weight": null,
    "binding": {
     "type": "values_file",
-    "values_file": "values/community_culture_qol.json"
+    "values_file": "values/culture.json"
    },
    "research": {
     "indicator": null,
@@ -3514,8 +3500,8 @@
    "id": "ccq_parks_recreation_access",
    "level": "indicator",
    "parent_id": null,
-   "component_id": "community_culture_qol",
-   "priority_rank": 8,
+   "component_id": "environment",
+   "priority_rank": 2,
    "name": "Parks & Recreation Access",
    "short_label": "Parks & Recreation Access",
    "status": "planned",
@@ -3541,7 +3527,7 @@
    "weight": null,
    "binding": {
     "type": "values_file",
-    "values_file": "values/community_culture_qol.json"
+    "values_file": "values/environment.json"
    },
    "research": {
     "indicator": null,
@@ -3559,8 +3545,8 @@
    "id": "ccq_cultural_heritage_resources",
    "level": "indicator",
    "parent_id": null,
-   "component_id": "community_culture_qol",
-   "priority_rank": 9,
+   "component_id": "culture",
+   "priority_rank": 5,
    "name": "Cultural / Heritage Resources",
    "short_label": "Cultural / Heritage Resources",
    "status": "planned",
@@ -3586,7 +3572,7 @@
    "weight": null,
    "binding": {
     "type": "values_file",
-    "values_file": "values/community_culture_qol.json"
+    "values_file": "values/culture.json"
    },
    "research": {
     "indicator": null,
@@ -3604,8 +3590,8 @@
    "id": "ccq_sense_of_belonging_community_satisfaction",
    "level": "indicator",
    "parent_id": null,
-   "component_id": "community_culture_qol",
-   "priority_rank": 10,
+   "component_id": "culture",
+   "priority_rank": 7,
    "name": "Sense of Belonging / Community Satisfaction",
    "short_label": "Sense of Belonging / Community Satisfaction",
    "status": "planned",
@@ -3631,7 +3617,7 @@
    "weight": null,
    "binding": {
     "type": "values_file",
-    "values_file": "values/community_culture_qol.json"
+    "values_file": "values/culture.json"
    },
    "research": {
     "indicator": null,
@@ -3842,7 +3828,7 @@
    "id": "edu_k12_ela_proficiency",
    "level": "measure",
    "parent_id": "edu_k_12_academic_proficiency",
-   "component_id": "education",
+   "component_id": "services",
    "priority_rank": null,
    "name": "K–12 Reading / ELA Proficiency",
    "short_label": "K–12 Reading / ELA Proficiency",
@@ -3872,7 +3858,7 @@
    "weight": null,
    "binding": {
     "type": "values_file",
-    "values_file": "values/education.json"
+    "values_file": "values/services.json"
    },
    "research": {
     "indicator": "Reading / ELA",
@@ -3890,7 +3876,7 @@
    "id": "edu_k12_math_proficiency",
    "level": "measure",
    "parent_id": "edu_k_12_academic_proficiency",
-   "component_id": "education",
+   "component_id": "services",
    "priority_rank": null,
    "name": "K–12 Math Proficiency",
    "short_label": "K–12 Math Proficiency",
@@ -3920,7 +3906,7 @@
    "weight": null,
    "binding": {
     "type": "values_file",
-    "values_file": "values/education.json"
+    "values_file": "values/services.json"
    },
    "research": {
     "indicator": "Math",
