@@ -364,9 +364,11 @@ const map = L.map('map', {
   zoomControl: false
 });
 
-L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
-  attribution: '&copy; OpenStreetMap &amp; CartoDB',
-  maxZoom: 18
+// CARTO basemaps now need an API key (tiles show "API KEY REQUIRED"), so use
+// Esri's light grey canvas, the same provider as the Neighbourhood map.
+L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+  attribution: 'Tiles &copy; Esri',
+  maxZoom: 16
 }).addTo(map);
 
 // ── IAC BOUNDARY POLYGONS ──
