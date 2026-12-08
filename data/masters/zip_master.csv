@@ -1337,12 +1337,12 @@ zip,town,state,county,population,lat,lng,community,service_center,sc_subtype,anc
 55020,Elko New Market,MN,Scott,4391,44.57707,-93.37387,Burnsville,Burnsville,Metro Service Center,Minneapolis–St. Paul GSC,Dedicated,No,
 55021,Faribault,MN,Rice,30860,44.2973,-93.27414,Faribault,Faribault,Economic/functional Service Center,Minneapolis–St. Paul GSC,Dedicated,No,
 55024,Farmington,MN,Dakota,36681,44.62738,-93.13605,Burnsville,Burnsville,Metro Service Center,Minneapolis–St. Paul GSC,Dedicated,No,
-55025,Forest Lake,MN,Anoka,25759,45.26391,-93.0212,Forest Lake Review,Forest Lake,Metro Service Center,Minneapolis–St. Paul GSC,Dedicated,No,
+55025,Forest Lake,MN,Anoka,25759,45.26391,-93.0212,Forest Lake,Forest Lake,Metro Service Center,Minneapolis–St. Paul GSC,Dedicated,No,
 55026,Frontenac,MN,Goodhue,451,44.52179,-92.3369,Red Wing,Minneapolis–St. Paul,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,No,
 55027,Goodhue,MN,Goodhue,2948,44.40868,-92.62058,Red Wing,Minneapolis–St. Paul,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,No,
 55029,Grandy,MN,Isanti,27,45.63573,-93.20098,Pine City,Pine City,Geographically assigned Service Center,Minneapolis–St. Paul GSC,Oriented,No,
 55030,Grasston,MN,Pine,1425,45.83911,-93.11493,Pine City,Pine City,Geographically assigned Service Center,Minneapolis–St. Paul GSC,Oriented,No,
-55031,Hampton,MN,Dakota,1682,44.60772,-92.96647,Hastings / rural-oriented review,Hastings,Metro Service Center,Minneapolis–St. Paul GSC,Dedicated,No,
+55031,Hampton,MN,Dakota,1682,44.60772,-92.96647,Hastings,Hastings,Metro Service Center,Minneapolis–St. Paul GSC,Dedicated,No,
 55032,Harris,MN,Chisago,3353,45.58851,-92.99279,Pine City,Pine City,Geographically assigned Service Center,Minneapolis–St. Paul GSC,Oriented,No,
 55033,Hastings,MN,Dakota,29241,44.71139,-92.8585,Hastings,Hastings,Metro Service Center,Minneapolis–St. Paul GSC,Dedicated,No,
 55036,Henriette,MN,Pine,34,45.87114,-93.11999,Pine City,Pine City,Geographically assigned Service Center,Minneapolis–St. Paul GSC,Oriented,No,
@@ -1373,7 +1373,7 @@ zip,town,state,county,population,lat,lng,community,service_center,sc_subtype,anc
 55070,Saint Francis,MN,Anoka,8403,45.41413,-93.3849,Anoka,Anoka,Metro Service Center,Minneapolis–St. Paul GSC,Dedicated,No,
 55071,Saint Paul Park,MN,Washington,5807,44.82257,-92.99677,Woodbury,Woodbury,Metro Service Center,Minneapolis–St. Paul GSC,Dedicated,No,
 55072,Sandstone,MN,Pine,4409,46.15118,-92.59274,Pine City,Pine City,Geographically assigned Service Center,Minneapolis–St. Paul GSC,Oriented,No,
-55073,Scandia,MN,Washington,4145,45.27363,-92.82783,Forest Lake / Stillwater review,Forest Lake,Metro Service Center,Minneapolis–St. Paul GSC,Dedicated,No,
+55073,Scandia,MN,Washington,4145,45.27363,-92.82783,Forest Lake,Forest Lake,Metro Service Center,Minneapolis–St. Paul GSC,Dedicated,No,
 55074,Shafer,MN,Chisago,2260,45.38351,-92.73292,New Richmond,Minneapolis–St. Paul,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,Yes,1.5x distance rule
 55075,South Saint Paul,MN,Dakota,20651,44.88794,-93.0411,Saint Paul Core,Unaligned / Floater,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,No,
 55076,Inver Grove Heights,MN,Dakota,21258,44.83318,-93.0334,MOA,MOA,Metro Service Center,Minneapolis–St. Paul GSC,Dedicated,No,
@@ -1472,7 +1472,7 @@ zip,town,state,county,population,lat,lng,community,service_center,sc_subtype,anc
 55354,Lester Prairie,MN,McLeod,3089,44.88466,-94.0701,Hutchinson,Minneapolis–St. Paul,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,No,
 55355,Litchfield,MN,Meeker,9629,45.09709,-94.54017,Hutchinson,Minneapolis–St. Paul,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,No,
 55356,Long Lake,MN,Hennepin,5924,44.99565,-93.58628,Ridgedale,Ridgedale,Metro Service Center,Minneapolis–St. Paul GSC,Dedicated,No,
-55357,Loretto,MN,Hennepin,3704,45.09906,-93.65913,Generic West Metro / Delano-Orono review,Ridgedale,Metro Service Center,Minneapolis–St. Paul GSC,Dedicated,No,
+55357,Loretto,MN,Hennepin,3704,45.09906,-93.65913,Ridgedale,Ridgedale,Metro Service Center,Minneapolis–St. Paul GSC,Dedicated,No,
 55358,Maple Lake,MN,Wright,5266,45.24637,-94.00049,St Cloud,St Cloud,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,No,
 55359,Maple Plain,MN,Hennepin,7068,45.00464,-93.70112,Ridgedale,Ridgedale,Metro Service Center,Minneapolis–St. Paul GSC,Dedicated,No,
 55360,Mayer,MN,Carver,3328,44.91331,-93.92065,Ridgedale,Ridgedale,Metro Service Center,Minneapolis–St. Paul GSC,Dedicated,No,
@@ -1486,25 +1486,25 @@ zip,town,state,county,population,lat,lng,community,service_center,sc_subtype,anc
 55370,Plato,MN,McLeod,627,44.78077,-94.03892,Hutchinson,Minneapolis–St. Paul,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,No,
 55371,Princeton,MN,Mille Lacs,17376,45.57677,-93.59581,St Cloud,St Cloud,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,Yes,1.5x distance rule
 55372,Prior Lake,MN,Scott,34617,44.67791,-93.41237,Burnsville,Burnsville,Metro Service Center,Minneapolis–St. Paul GSC,Dedicated,No,
-55373,Rockford,MN,Hennepin,5725,45.08779,-93.72282,Rural-oriented / Buffalo-Delano review,Buffalo,Metro Service Center,Minneapolis–St. Paul GSC,Dedicated,No,
+55373,Rockford,MN,Hennepin,5725,45.08779,-93.72282,Buffalo,Buffalo,Metro Service Center,Minneapolis–St. Paul GSC,Dedicated,No,
 55374,Rogers,MN,Hennepin,15812,45.17715,-93.58035,Arbor Lakes,Arbor Lakes,Metro Service Center,Minneapolis–St. Paul GSC,Dedicated,No,
-55375,Saint Bonifacius,MN,Hennepin,4285,44.89475,-93.73129,Waconia / Lake Minnetonka review,Waconia,Metro Service Center,Minneapolis–St. Paul GSC,Dedicated,No,
+55375,Saint Bonifacius,MN,Hennepin,4285,44.89475,-93.73129,Waconia,Waconia,Metro Service Center,Minneapolis–St. Paul GSC,Dedicated,No,
 55376,Saint Michael,MN,Wright,19317,45.21161,-93.68508,St Cloud,St Cloud,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,No,
 55378,Savage,MN,Scott,32072,44.75685,-93.36209,Burnsville,Burnsville,Metro Service Center,Minneapolis–St. Paul GSC,Dedicated,No,
-55379,Shakopee,MN,Scott,49084,44.75492,-93.51713,Shakopee Review,Shakopee,Metro Service Center,Minneapolis–St. Paul GSC,Dedicated,No,
+55379,Shakopee,MN,Scott,49084,44.75492,-93.51713,Shakopee,Shakopee,Metro Service Center,Minneapolis–St. Paul GSC,Dedicated,No,
 55381,Silver Lake,MN,McLeod,2001,44.92763,-94.18623,Hutchinson,Minneapolis–St. Paul,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,No,
 55382,South Haven,MN,Stearns,3640,45.30521,-94.20438,St Cloud,St Cloud,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,No,
 55384,Spring Park,MN,Hennepin,1869,44.9364,-93.63201,Ridgedale,Ridgedale,Metro Service Center,Minneapolis–St. Paul GSC,Dedicated,No,
 55385,Stewart,MN,McLeod,1285,44.73732,-94.49281,Hutchinson,Minneapolis–St. Paul,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,No,
 55386,Victoria,MN,Carver,10080,44.85686,-93.66435,Eden Prairie,Eden Prairie,Metro Service Center,Minneapolis–St. Paul GSC,Dedicated,No,
-55387,Waconia,MN,Carver,14697,44.85643,-93.77903,Waconia / Chaska review,Waconia,Metro Service Center,Minneapolis–St. Paul GSC,Dedicated,No,
-55388,Watertown,MN,Carver,5974,44.95,-93.84729,Waconia / Delano review,Waconia,Metro Service Center,Minneapolis–St. Paul GSC,Dedicated,No,
+55387,Waconia,MN,Carver,14697,44.85643,-93.77903,Waconia,Waconia,Metro Service Center,Minneapolis–St. Paul GSC,Dedicated,No,
+55388,Watertown,MN,Carver,5974,44.95,-93.84729,Waconia,Waconia,Metro Service Center,Minneapolis–St. Paul GSC,Dedicated,No,
 55389,Watkins,MN,Meeker,2509,45.2998,-94.43748,St Cloud,St Cloud,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,No,
 55390,Waverly,MN,Wright,3179,45.06812,-93.97912,Hutchinson,Minneapolis–St. Paul,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,Yes,1.5x distance rule
 55391,Wayzata,MN,Hennepin,15469,44.96009,-93.54225,Ridgedale,Ridgedale,Metro Service Center,Minneapolis–St. Paul GSC,Dedicated,No,
 55395,Winsted,MN,McLeod,2600,44.9572,-94.06085,Hutchinson,Minneapolis–St. Paul,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,No,
 55396,Winthrop,MN,Sibley,2162,44.54473,-94.36755,New Ulm,Mankato,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,Yes,1.5x distance rule (rechecked after move)
-55397,Young America,MN,Carver,3335,44.81712,-93.93452,Rural-oriented / Waconia review,Waconia,Metro Service Center,Minneapolis–St. Paul GSC,Dedicated,No,
+55397,Young America,MN,Carver,3335,44.81712,-93.93452,Waconia,Waconia,Metro Service Center,Minneapolis–St. Paul GSC,Dedicated,No,
 55398,Zimmerman,MN,Sherburne,17768,45.45787,-93.5903,St Cloud,St Cloud,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,Yes,1.5x distance rule
 55401,Minneapolis,MN,Hennepin,11526,44.98526,-93.26984,Minneapolis Core,Unaligned / Floater,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,No,
 55402,Minneapolis,MN,Hennepin,760,44.97608,-93.27119,Ridgedale,Ridgedale,Metro Service Center,Minneapolis–St. Paul GSC,Dedicated,No,
@@ -1721,21 +1721,21 @@ zip,town,state,county,population,lat,lng,community,service_center,sc_subtype,anc
 55991,Zumbro Falls,MN,Wabasha,1474,44.25903,-92.41986,Rochester,Rochester,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,Yes,1.5x distance rule
 55992,Zumbrota,MN,Goodhue,5547,44.30557,-92.6827,Red Wing,Minneapolis–St. Paul,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,Yes,1.5x distance rule
 56001,Mankato,MN,Blue Earth,50960,44.13193,-93.97789,Mankato,Mankato,Economic/functional Service Center,Minneapolis–St. Paul GSC,Dedicated,No,
-56003,Mankato,MN,Nicollet,15319,44.21273,-94.08877,"Mankato, MN",Mankato,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,No,
+56003,Mankato,MN,Nicollet,15319,44.21273,-94.08877,Mankato,Mankato,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,No,
 56007,Albert Lea,MN,Freeborn,21467,43.66085,-93.3238,Albert Lea,Rochester,Economic/functional Service Center,Minneapolis–St. Paul GSC,Dedicated,No,
 56009,Alden,MN,Freeborn,1539,43.66125,-93.55904,Albert Lea,Rochester,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,No,
-56010,Amboy,MN,Blue Earth,1087,43.89112,-94.17869,"Mankato, MN",Mankato,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,No,
+56010,Amboy,MN,Blue Earth,1087,43.89112,-94.17869,Mankato,Mankato,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,No,
 56011,Belle Plaine,MN,Scott,9672,44.60344,-93.777,Southdale,Southdale,Metro Service Center,Minneapolis–St. Paul GSC,Dedicated,No,
 56013,Blue Earth,MN,Faribault,4534,43.62142,-94.10734,Blue Earth,Blue Earth,Geographically assigned Service Center,Minneapolis–St. Paul GSC,Dedicated,No,
 56014,Bricelyn,MN,Faribault,695,43.58363,-93.82568,Blue Earth,Blue Earth,Geographically assigned Service Center,Minneapolis–St. Paul GSC,Oriented,No,
 56016,Clarks Grove,MN,Freeborn,991,43.76378,-93.34855,Albert Lea,Rochester,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,No,
 56017,Cleveland,MN,Le Sueur,1757,44.30535,-93.81915,Mankato,Mankato,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,No,
-56019,Comfrey,MN,Brown,767,44.11476,-94.89016,"Springfield, MN",Marshall,Economic/functional Service Center,Minneapolis–St. Paul GSC,Shared,Yes,Confirmed (v7)
+56019,Comfrey,MN,Brown,767,44.11476,-94.89016,Springfield,Marshall,Economic/functional Service Center,Minneapolis–St. Paul GSC,Shared,Yes,Confirmed (v7)
 56020,Conger,MN,Freeborn,83,43.6146,-93.53019,Albert Lea,Rochester,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,No,
 56021,Courtland,MN,Nicollet,1123,44.28339,-94.31391,New Ulm,Mankato,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,No,
 56022,Darfur,MN,Watonwan,100,44.05264,-94.83869,St. James,Mankato,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,No,
 56023,Delavan,MN,Faribault,527,43.77224,-94.01402,Blue Earth,Blue Earth,Geographically assigned Service Center,Minneapolis–St. Paul GSC,Oriented,No,
-56024,Eagle Lake,MN,Blue Earth,3595,44.14768,-93.84419,"Mankato, MN",Mankato,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,No,
+56024,Eagle Lake,MN,Blue Earth,3595,44.14768,-93.84419,Mankato,Mankato,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,No,
 56025,Easton,MN,Faribault,493,43.7516,-93.90877,Blue Earth,Blue Earth,Geographically assigned Service Center,Minneapolis–St. Paul GSC,Oriented,No,
 56026,Ellendale,MN,Steele,1978,43.87485,-93.29124,Owatonna,Owatonna,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,Yes,1.5x distance rule
 56027,Elmore,MN,Faribault,667,43.51935,-94.12432,Blue Earth,Blue Earth,Geographically assigned Service Center,Minneapolis–St. Paul GSC,Oriented,No,
@@ -1748,7 +1748,7 @@ zip,town,state,county,population,lat,lng,community,service_center,sc_subtype,anc
 56034,Garden City,MN,Blue Earth,417,44.03036,-94.18285,Mankato,Mankato,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,No,
 56035,Geneva,MN,Freeborn,329,43.82187,-93.26875,Albert Lea,Rochester,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,Yes,1.5x distance rule
 56036,Glenville,MN,Freeborn,1766,43.5513,-93.22152,Albert Lea,Rochester,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,No,
-56037,Good Thunder,MN,Blue Earth,1449,44.0172,-94.0465,"Mankato, MN",Mankato,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,No,
+56037,Good Thunder,MN,Blue Earth,1449,44.0172,-94.0465,Mankato,Mankato,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,No,
 56039,Granada,MN,Martin,898,43.66246,-94.32287,Blue Earth,Blue Earth,Geographically assigned Service Center,Minneapolis–St. Paul GSC,Oriented,No,
 56041,Hanska,MN,Brown,1046,44.15514,-94.52238,New Ulm,Mankato,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,No,
 56042,Hartland,MN,Freeborn,752,43.80408,-93.48387,Albert Lea,Rochester,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,Yes,1.5x distance rule
@@ -1761,14 +1761,14 @@ zip,town,state,county,population,lat,lng,community,service_center,sc_subtype,anc
 56051,Kiester,MN,Faribault,648,43.53649,-93.70868,Blue Earth,Blue Earth,Geographically assigned Service Center,Minneapolis–St. Paul GSC,Oriented,Yes,1.5x distance rule
 56052,Kilkenny,MN,Le Sueur,702,44.32158,-93.5576,Faribault,Faribault,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,Yes,1.5x distance rule
 56054,Lafayette,MN,Nicollet,865,44.4357,-94.37043,New Ulm,Mankato,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,No,
-56055,Lake Crystal,MN,Blue Earth,3868,44.12693,-94.24531,"Mankato, MN",Mankato,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,No,
+56055,Lake Crystal,MN,Blue Earth,3868,44.12693,-94.24531,Mankato,Mankato,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,No,
 56056,La Salle,MN,Watonwan,60,44.07278,-94.57945,New Ulm,Mankato,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,No,
 56057,Le Center,MN,Le Sueur,3933,44.3954,-93.72045,Mankato,Mankato,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,Yes,1.5x distance rule
 56058,Le Sueur,MN,Le Sueur,6080,44.44424,-93.91441,Mankato,Mankato,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,No,
 56060,Lewisville,MN,Watonwan,446,43.93221,-94.43691,Mankato,Mankato,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,Yes,1.5x distance rule
 56062,Madelia,MN,Watonwan,3249,44.0483,-94.41469,New Ulm,Mankato,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,Yes,1.5x distance rule (rechecked after move)
-56063,Madison Lake,MN,Blue Earth,3059,44.218,-93.81791,"Mankato, MN",Mankato,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,No,
-56065,Mapleton,MN,Blue Earth,2828,43.93376,-93.91799,"Mankato, MN",Mankato,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,No,
+56063,Madison Lake,MN,Blue Earth,3059,44.218,-93.81791,Mankato,Mankato,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,No,
+56065,Mapleton,MN,Blue Earth,2828,43.93376,-93.91799,Mankato,Mankato,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,No,
 56068,Minnesota Lake,MN,Blue Earth,971,43.86303,-93.80601,Waseca,Mankato,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,Yes,1.5x distance rule
 56069,Montgomery,MN,Le Sueur,4948,44.41801,-93.54988,Faribault,Faribault,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,No,
 56071,New Prague,MN,Le Sueur,13015,44.53459,-93.58209,Faribault,Faribault,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,Yes,1.5x distance rule
@@ -1776,16 +1776,16 @@ zip,town,state,county,population,lat,lng,community,service_center,sc_subtype,anc
 56073,New Ulm,MN,Brown,17325,44.30757,-94.46878,New Ulm,Mankato,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,No,
 56074,Nicollet,MN,Nicollet,1850,44.32344,-94.20181,New Ulm,Mankato,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,Yes,1.5x distance rule (rechecked after move)
 56075,Northrop,MN,Martin,141,43.73516,-94.43663,Blue Earth,Blue Earth,Geographically assigned Service Center,Minneapolis–St. Paul GSC,Oriented,No,
-56078,Pemberton,MN,Blue Earth,494,44.00525,-93.76757,"Mankato, MN",Mankato,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,No,
-56080,Saint Clair,MN,Blue Earth,759,44.08166,-93.85781,"Mankato, MN",Mankato,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,No,
+56078,Pemberton,MN,Blue Earth,494,44.00525,-93.76757,Mankato,Mankato,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,No,
+56080,Saint Clair,MN,Blue Earth,759,44.08166,-93.85781,Mankato,Mankato,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,No,
 56081,Saint James,MN,Watonwan,6092,43.99345,-94.63062,St. James,Mankato,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,No,
-56082,Saint Peter,MN,Nicollet,14512,44.35217,-94.03329,"Mankato, MN",Mankato,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,No,
-56083,Sanborn,MN,Redwood,825,44.20734,-95.13434,"Springfield, MN",Marshall,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,No,
+56082,Saint Peter,MN,Nicollet,14512,44.35217,-94.03329,Mankato,Mankato,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,No,
+56083,Sanborn,MN,Redwood,825,44.20734,-95.13434,Springfield,Marshall,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,No,
 56085,Sleepy Eye,MN,Brown,5013,44.29279,-94.73547,New Ulm,Mankato,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,No,
-56087,Springfield,MN,Brown,3240,44.24012,-94.97538,"Springfield, MN",Marshall,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,No,
+56087,Springfield,MN,Brown,3240,44.24012,-94.97538,Springfield,Marshall,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,No,
 56088,Truman,MN,Martin,2063,43.82647,-94.45031,Blue Earth,Blue Earth,Geographically assigned Service Center,Minneapolis–St. Paul GSC,Oriented,Yes,1.5x distance rule
 56089,Twin Lakes,MN,Freeborn,233,43.55631,-93.4508,Albert Lea,Rochester,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,No,
-56090,Vernon Center,MN,Blue Earth,581,43.9584,-94.23303,"Mankato, MN",Mankato,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,Yes,1.5x distance rule
+56090,Vernon Center,MN,Blue Earth,581,43.9584,-94.23303,Mankato,Mankato,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,Yes,1.5x distance rule
 56091,Waldorf,MN,Waseca,267,43.91813,-93.68831,Waseca,Mankato,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,No,
 56093,Waseca,MN,Waseca,12742,44.06342,-93.51683,Waseca,Mankato,Economic/functional Service Center,Minneapolis–St. Paul GSC,Dedicated,No,
 56096,Waterville,MN,Le Sueur,2874,44.24393,-93.60097,Waseca,Mankato,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,Yes,1.5x distance rule
@@ -1796,7 +1796,7 @@ zip,town,state,county,population,lat,lng,community,service_center,sc_subtype,anc
 56111,Alpha,MN,Jackson,355,43.64155,-94.8799,Windom,Mankato,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,No,
 56113,Arco,MN,Lincoln,227,44.40218,-96.14904,Marshall,Marshall,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,Yes,1.5x distance rule
 56114,Avoca,MN,Murray,356,43.97897,-95.59345,Slayton,Marshall,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,No,
-56115,Balaton,MN,Lyon,1262,44.21514,-95.90038,"Marshall, MN",Marshall,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,Yes,1.5x distance rule
+56115,Balaton,MN,Lyon,1262,44.21514,-95.90038,Marshall,Marshall,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,Yes,1.5x distance rule
 56116,Beaver Creek,MN,Rock,575,43.61782,-96.37893,Sioux Falls,Sioux Falls,Economic/functional Service Center,Sioux Falls Anchor,Oriented,Yes,1.5x distance rule
 56117,Bigelow,MN,Nobles,361,43.52662,-95.68607,Worthington,Sioux Falls,Economic/functional Service Center,Sioux Falls Anchor,Oriented,No,
 56118,Bingham Lake,MN,Cottonwood,501,43.93616,-95.03555,Windom,Mankato,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,No,
@@ -1827,11 +1827,11 @@ zip,town,state,county,population,lat,lng,community,service_center,sc_subtype,anc
 56149,Lake Benton,MN,Lincoln,1205,44.30059,-96.30454,Pipestone,Sioux Falls,Economic/functional Service Center,Sioux Falls Anchor,Oriented,Yes,1.5x distance rule
 56150,Lakefield,MN,Jackson,2863,43.63469,-95.21266,Windom,Mankato,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,Yes,1.5x distance rule
 56151,Lake Wilson,MN,Murray,681,44.03304,-95.92833,Pipestone,Sioux Falls,Economic/functional Service Center,Sioux Falls Anchor,Oriented,Yes,1.5x distance rule
-56152,Lamberton,MN,Redwood,1381,44.22702,-95.2733,"Marshall, MN",Marshall,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,Yes,1.5x distance rule
+56152,Lamberton,MN,Redwood,1381,44.22702,-95.2733,Marshall,Marshall,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,Yes,1.5x distance rule
 56153,Leota,MN,Nobles,142,43.83012,-96.01506,Pipestone,Sioux Falls,Economic/functional Service Center,Sioux Falls Anchor,Oriented,Yes,1.5x distance rule
 56155,Lismore,MN,Nobles,482,43.76707,-95.94117,Worthington,Sioux Falls,Economic/functional Service Center,Sioux Falls Anchor,Oriented,Yes,1.5x distance rule
 56156,Luverne,MN,Rock,6398,43.66196,-96.22466,Pipestone,Sioux Falls,Economic/functional Service Center,Sioux Falls Anchor,Oriented,Yes,1.5x distance rule
-56157,Lynd,MN,Lyon,843,44.39702,-95.94805,"Marshall, MN",Marshall,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,No,
+56157,Lynd,MN,Lyon,843,44.39702,-95.94805,Marshall,Marshall,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,No,
 56158,Magnolia,MN,Rock,316,43.6337,-96.07465,Worthington,Sioux Falls,Economic/functional Service Center,Sioux Falls Anchor,Oriented,Yes,1.5x distance rule
 56159,Mountain Lake,MN,Cottonwood,2520,43.94363,-94.93598,Windom,Mankato,Economic/functional Service Center,Minneapolis–St. Paul GSC,Shared,Yes,Confirmed (v7)
 56160,Odin,MN,Martin,225,43.83311,-94.81041,Windom,Mankato,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,No,
@@ -1839,19 +1839,19 @@ zip,town,state,county,population,lat,lng,community,service_center,sc_subtype,anc
 56162,Ormsby,MN,Martin,263,43.84034,-94.66736,St. James,Mankato,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,No,
 56164,Pipestone,MN,Pipestone,5573,44.04936,-96.33361,Pipestone,Sioux Falls,Economic/functional Service Center,Sioux Falls Anchor,Dedicated,No,
 56165,Reading,MN,Nobles,334,43.7251,-95.7097,Worthington,Sioux Falls,Economic/functional Service Center,Sioux Falls Anchor,Oriented,No,
-56166,Revere,MN,Redwood,203,44.20248,-95.37401,"Marshall, MN",Marshall,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,No,
+56166,Revere,MN,Redwood,203,44.20248,-95.37401,Marshall,Marshall,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,No,
 56167,Round Lake,MN,Jackson,615,43.55082,-95.40524,Spencer,Sioux Falls,Economic/functional Service Center,Sioux Falls Anchor,Oriented,Yes,1.5x distance rule
 56168,Rushmore,MN,Nobles,833,43.61552,-95.80358,Worthington,Sioux Falls,Economic/functional Service Center,Sioux Falls Anchor,Oriented,No,
-56169,Russell,MN,Lyon,734,44.33136,-96.00555,"Marshall, MN",Marshall,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,No,
+56169,Russell,MN,Lyon,734,44.33136,-96.00555,Marshall,Marshall,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,No,
 56170,Ruthton,MN,Pipestone,486,44.16694,-96.08647,Pipestone,Sioux Falls,Economic/functional Service Center,Sioux Falls Anchor,Oriented,No,
 56171,Sherburn,MN,Martin,1527,43.66902,-94.75925,Blue Earth,Blue Earth,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,Yes,1.5x distance rule
 56172,Slayton,MN,Murray,2954,44.01212,-95.7702,Slayton,Marshall,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,No,
 56173,Steen,MN,Rock,253,43.52505,-96.24186,Sioux Falls,Sioux Falls,Economic/functional Service Center,Sioux Falls Anchor,Oriented,Yes,1.5x distance rule
 56174,Storden,MN,Cottonwood,420,44.01525,-95.30466,Windom,Mankato,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,No,
-56175,Tracy,MN,Lyon,2791,44.25595,-95.63733,"Marshall, MN",Marshall,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,No,
+56175,Tracy,MN,Lyon,2791,44.25595,-95.63733,Marshall,Marshall,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,No,
 56176,Trimont,MN,Martin,985,43.78319,-94.72835,Windom,Mankato,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,No,
 56178,Tyler,MN,Lincoln,1669,44.28593,-96.12997,Pipestone,Sioux Falls,Economic/functional Service Center,Sioux Falls Anchor,Oriented,Yes,1.5x distance rule
-56180,Walnut Grove,MN,Redwood,1203,44.24424,-95.46655,"Marshall, MN",Marshall,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,Yes,1.5x distance rule
+56180,Walnut Grove,MN,Redwood,1203,44.24424,-95.46655,Marshall,Marshall,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,Yes,1.5x distance rule
 56181,Welcome,MN,Martin,1303,43.67951,-94.61549,Blue Earth,Blue Earth,Geographically assigned Service Center,Minneapolis–St. Paul GSC,Oriented,Yes,1.5x distance rule
 56183,Westbrook,MN,Cottonwood,1300,44.03404,-95.42334,Slayton,Marshall,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,Yes,1.5x distance rule
 56185,Wilmont,MN,Nobles,439,43.7932,-95.82659,Worthington,Sioux Falls,Economic/functional Service Center,Sioux Falls Anchor,Oriented,No,
@@ -1872,25 +1872,25 @@ zip,town,state,county,population,lat,lng,community,service_center,sc_subtype,anc
 56220,Canby,MN,Yellow Medicine,2705,44.73125,-96.29339,Marshall,Marshall,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,Yes,1.5x distance rule
 56221,Chokio,MN,Stevens,826,45.55583,-96.1938,Morris,Alexandria,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,No,
 56222,Clara City,MN,Chippewa,2012,44.98586,-95.36229,Montevideo,Willmar,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,Yes,1.5x distance rule
-56223,Clarkfield,MN,Yellow Medicine,1403,44.76259,-95.81691,"Marshall, MN",Marshall,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,No,
+56223,Clarkfield,MN,Yellow Medicine,1403,44.76259,-95.81691,Marshall,Marshall,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,No,
 56224,Clements,MN,Redwood,301,44.37628,-95.05854,Redwood Falls,Marshall,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,No,
 56225,Clinton,MN,Big Stone,733,45.45325,-96.4482,Morris,Alexandria,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,No,
 56226,Clontarf,MN,Pope,205,45.41065,-95.67705,Morris,Alexandria,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,No,
 56227,Correll,MN,Big Stone,266,45.29436,-96.16938,Morris,Alexandria,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,Yes,1.5x distance rule
 56228,Cosmos,MN,Meeker,905,44.93619,-94.67715,Hutchinson,Minneapolis–St. Paul,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,Yes,1.5x distance rule
-56229,Cottonwood,MN,Lyon,1729,44.59385,-95.72398,"Marshall, MN",Marshall,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,No,
+56229,Cottonwood,MN,Lyon,1729,44.59385,-95.72398,Marshall,Marshall,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,No,
 56230,Danube,MN,Renville,746,44.79284,-95.09288,Redwood Falls,Marshall,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,Yes,1.5x distance rule
 56231,Danvers,MN,Swift,386,45.2788,-95.76381,Montevideo,Willmar,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,Yes,1.5x distance rule
 56232,Dawson,MN,Lac qui Parle,2365,44.92836,-96.03968,Montevideo,Willmar,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,No,
 56235,Donnelly,MN,Stevens,486,45.70588,-96.01079,Morris,Alexandria,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,No,
 56236,Dumont,MN,Traverse,456,45.66341,-96.40312,Morris,Alexandria,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,No,
 56237,Echo,MN,Yellow Medicine,535,44.61956,-95.43489,Redwood Falls,Marshall,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,Yes,1.5x distance rule
-56239,Ghent,MN,Lyon,602,44.50416,-95.91079,"Marshall, MN",Marshall,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,No,
+56239,Ghent,MN,Lyon,602,44.50416,-95.91079,Marshall,Marshall,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,No,
 56240,Graceville,MN,Big Stone,807,45.56327,-96.47475,Morris,Alexandria,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,No,
-56241,Granite Falls,MN,Yellow Medicine,3829,44.79654,-95.57944,"Marshall, MN",Marshall,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,No,
+56241,Granite Falls,MN,Yellow Medicine,3829,44.79654,-95.57944,Marshall,Marshall,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,No,
 56243,Grove City,MN,Meeker,1968,45.16868,-94.6799,Willmar,Willmar,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,Yes,1.5x distance rule
 56244,Hancock,MN,Stevens,1739,45.48372,-95.77963,Morris,Alexandria,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,No,
-56245,Hanley Falls,MN,Yellow Medicine,481,44.68508,-95.67574,"Marshall, MN",Marshall,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,Yes,1.5x distance rule
+56245,Hanley Falls,MN,Yellow Medicine,481,44.68508,-95.67574,Marshall,Marshall,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,Yes,1.5x distance rule
 56248,Herman,MN,Grant,760,45.79317,-96.13677,Morris,Alexandria,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,No,
 56249,Holloway,MN,Swift,277,45.31795,-95.89899,Morris,Alexandria,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,Yes,1.5x distance rule
 56251,Kandiyohi,MN,Kandiyohi,908,45.14046,-94.9198,Willmar,Willmar,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,No,
@@ -1903,7 +1903,7 @@ zip,town,state,county,population,lat,lng,community,service_center,sc_subtype,anc
 56260,Maynard,MN,Chippewa,937,44.96338,-95.48571,Montevideo,Willmar,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,No,
 56262,Milan,MN,Chippewa,799,45.12276,-95.86843,Montevideo,Willmar,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,No,
 56263,Milroy,MN,Redwood,452,44.41577,-95.54086,Marshall,Marshall,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,No,
-56264,Minneota,MN,Lyon,2185,44.57529,-95.98001,"Marshall, MN",Marshall,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,No,
+56264,Minneota,MN,Lyon,2185,44.57529,-95.98001,Marshall,Marshall,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,No,
 56265,Montevideo,MN,Chippewa,7433,45.0064,-95.70098,Montevideo,Willmar,Economic/functional Service Center,Minneapolis–St. Paul GSC,Dedicated,No,
 56266,Morgan,MN,Redwood,1516,44.41637,-94.9133,Redwood Falls,Marshall,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,No,
 56267,Morris,MN,Stevens,6766,45.58512,-95.9322,Morris,Alexandria,Economic/functional Service Center,Minneapolis–St. Paul GSC,Dedicated,No,
@@ -1924,13 +1924,13 @@ zip,town,state,county,population,lat,lng,community,service_center,sc_subtype,anc
 56287,Seaforth,MN,Redwood,103,44.47537,-95.3262,Redwood Falls,Marshall,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,No,
 56288,Spicer,MN,Kandiyohi,4655,45.24218,-94.94847,Willmar,Willmar,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,No,
 56289,Sunburg,MN,Kandiyohi,597,45.33334,-95.2236,Willmar,Willmar,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,No,
-56291,Taunton,MN,Yellow Medicine,395,44.62254,-96.06933,"Marshall, MN",Marshall,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,No,
+56291,Taunton,MN,Yellow Medicine,395,44.62254,-96.06933,Marshall,Marshall,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,No,
 56292,Vesta,MN,Redwood,582,44.49734,-95.44863,Redwood Falls,Marshall,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,Yes,1.5x distance rule
-56293,Wabasso,MN,Redwood,1143,44.41598,-95.26559,"Marshall, MN",Marshall,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,No,
+56293,Wabasso,MN,Redwood,1143,44.41598,-95.26559,Marshall,Marshall,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,No,
 56294,Wanda,MN,Redwood,79,44.31481,-95.21313,Redwood Falls,Marshall,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,No,
 56295,Watson,MN,Chippewa,301,45.0437,-95.84292,Montevideo,Willmar,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,No,
 56296,Wheaton,MN,Traverse,1861,45.82981,-96.46953,Morris,Alexandria,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,Yes,1.5x distance rule
-56297,Wood Lake,MN,Yellow Medicine,824,44.63005,-95.54428,"Marshall, MN",Marshall,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,Yes,1.5x distance rule
+56297,Wood Lake,MN,Yellow Medicine,824,44.63005,-95.54428,Marshall,Marshall,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,Yes,1.5x distance rule
 56301,Saint Cloud,MN,Stearns,34883,45.48718,-94.24307,St Cloud,St Cloud,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,No,
 56303,Saint Cloud,MN,Stearns,26031,45.57422,-94.21117,St Cloud,St Cloud,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,No,
 56304,Saint Cloud,MN,Sherburne,17281,45.52512,-94.05199,St Cloud,St Cloud,Economic/functional Service Center,Minneapolis–St. Paul GSC,Oriented,No,
@@ -2203,36 +2203,36 @@ zip,town,state,county,population,lat,lng,community,service_center,sc_subtype,anc
 57002,Aurora,SD,Brookings,1615,44.28785,-96.67752,Brookings,Brookings,Economic/functional Service Center,Sioux Falls Anchor,Oriented,No,
 57003,Baltic,SD,Minnehaha,2225,43.73705,-96.75784,Sioux Falls,Sioux Falls,Economic/functional Service Center,Sioux Falls Anchor,Oriented,No,
 57004,Beresford,SD,Lincoln,3900,43.07571,-96.79376,Sioux Falls,Sioux Falls,Economic/functional Service Center,Sioux Falls Anchor,Oriented,No,
-57005,Brandon,SD,Minnehaha,12140,43.59281,-96.58728,"Sioux Falls, SD",Sioux Falls,Economic/functional Service Center,Sioux Falls Anchor,Oriented,No,
+57005,Brandon,SD,Minnehaha,12140,43.59281,-96.58728,Sioux Falls,Sioux Falls,Economic/functional Service Center,Sioux Falls Anchor,Oriented,No,
 57006,Brookings,SD,Brookings,23838,44.31588,-96.79518,Brookings,Brookings,Economic/functional Service Center,Sioux Falls Anchor,Dedicated,No,
 57007,Brookings,SD,Brookings,2365,44.31924,-96.78408,Brookings,Brookings,Economic/functional Service Center,Sioux Falls Anchor,Dedicated,No,
 57010,Burbank,SD,Clay,613,42.8119,-96.82403,Sioux City,Sioux City,Economic/functional Service Center,Sioux Falls Anchor,Oriented,Yes,1.5x distance rule
 57012,Canistota,SD,McCook,1164,43.59683,-97.27986,Sioux Falls,Sioux Falls,Economic/functional Service Center,Sioux Falls Anchor,Oriented,No,
-57013,Canton,SD,Lincoln,4378,43.28595,-96.62178,"Sioux Falls, SD",Sioux Falls,Economic/functional Service Center,Sioux Falls Anchor,Oriented,No,
-57014,Centerville,SD,Turner,1711,43.11238,-96.95347,"Sioux Falls, SD",Sioux Falls,Economic/functional Service Center,Sioux Falls Anchor,Oriented,No,
-57015,Chancellor,SD,Turner,815,43.42182,-96.98006,"Sioux Falls, SD",Sioux Falls,Economic/functional Service Center,Sioux Falls Anchor,Oriented,No,
+57013,Canton,SD,Lincoln,4378,43.28595,-96.62178,Sioux Falls,Sioux Falls,Economic/functional Service Center,Sioux Falls Anchor,Oriented,No,
+57014,Centerville,SD,Turner,1711,43.11238,-96.95347,Sioux Falls,Sioux Falls,Economic/functional Service Center,Sioux Falls Anchor,Oriented,No,
+57015,Chancellor,SD,Turner,815,43.42182,-96.98006,Sioux Falls,Sioux Falls,Economic/functional Service Center,Sioux Falls Anchor,Oriented,No,
 57016,Chester,SD,Lake,680,43.88874,-96.96139,Sioux Falls,Sioux Falls,Economic/functional Service Center,Sioux Falls Anchor,Oriented,Yes,1.5x distance rule
 57017,Colman,SD,Moody,1630,44.02246,-96.82788,Brookings,Brookings,Economic/functional Service Center,Sioux Falls Anchor,Oriented,Yes,1.5x distance rule
-57018,Colton,SD,Minnehaha,1400,43.79995,-96.97901,"Sioux Falls, SD",Sioux Falls,Economic/functional Service Center,Sioux Falls Anchor,Oriented,No,
-57020,Crooks,SD,Minnehaha,1553,43.67796,-96.82665,"Sioux Falls, SD",Sioux Falls,Economic/functional Service Center,Sioux Falls Anchor,Oriented,No,
-57021,Davis,SD,Turner,356,43.2723,-96.97797,"Sioux Falls, SD",Sioux Falls,Economic/functional Service Center,Sioux Falls Anchor,Oriented,No,
-57022,Dell Rapids,SD,Minnehaha,5476,43.85081,-96.7327,"Sioux Falls, SD",Sioux Falls,Economic/functional Service Center,Sioux Falls Anchor,Oriented,No,
+57018,Colton,SD,Minnehaha,1400,43.79995,-96.97901,Sioux Falls,Sioux Falls,Economic/functional Service Center,Sioux Falls Anchor,Oriented,No,
+57020,Crooks,SD,Minnehaha,1553,43.67796,-96.82665,Sioux Falls,Sioux Falls,Economic/functional Service Center,Sioux Falls Anchor,Oriented,No,
+57021,Davis,SD,Turner,356,43.2723,-96.97797,Sioux Falls,Sioux Falls,Economic/functional Service Center,Sioux Falls Anchor,Oriented,No,
+57022,Dell Rapids,SD,Minnehaha,5476,43.85081,-96.7327,Sioux Falls,Sioux Falls,Economic/functional Service Center,Sioux Falls Anchor,Oriented,No,
 57024,Egan,SD,Moody,531,43.98538,-96.68146,Pipestone,Sioux Falls,Economic/functional Service Center,Sioux Falls Anchor,Oriented,Yes,1.5x distance rule
 57025,Elk Point,SD,Union,3165,42.71718,-96.68894,Sioux City,Sioux City,Economic/functional Service Center,Sioux Falls Anchor,Oriented,No,
 57026,Elkton,SD,Brookings,1491,44.24996,-96.50149,Brookings,Brookings,Economic/functional Service Center,Sioux Falls Anchor,Oriented,Yes,1.5x distance rule
-57027,Fairview,SD,Lincoln,199,43.19461,-96.50933,"Sioux Falls, SD",Sioux Falls,Economic/functional Service Center,Sioux Falls Anchor,Oriented,No,
+57027,Fairview,SD,Lincoln,199,43.19461,-96.50933,Sioux Falls,Sioux Falls,Economic/functional Service Center,Sioux Falls Anchor,Oriented,No,
 57028,Flandreau,SD,Moody,3112,44.05766,-96.60443,Pipestone,Sioux Falls,Economic/functional Service Center,Sioux Falls Anchor,Oriented,Yes,1.5x distance rule
 57029,Freeman,SD,Hutchinson,2317,43.33696,-97.47936,Sioux Falls,Sioux Falls,Economic/functional Service Center,Sioux Falls Anchor,Oriented,Yes,1.5x distance rule
-57030,Garretson,SD,Minnehaha,2617,43.73435,-96.53549,"Sioux Falls, SD",Sioux Falls,Economic/functional Service Center,Sioux Falls Anchor,Oriented,Yes,1.5x distance rule
+57030,Garretson,SD,Minnehaha,2617,43.73435,-96.53549,Sioux Falls,Sioux Falls,Economic/functional Service Center,Sioux Falls Anchor,Oriented,Yes,1.5x distance rule
 57031,Gayville,SD,Yankton,670,42.87058,-97.18655,Sioux City,Sioux City,Economic/functional Service Center,Sioux Falls Anchor,Oriented,Yes,1.5x distance rule
-57032,Harrisburg,SD,Lincoln,9558,43.42326,-96.68708,"Sioux Falls, SD",Sioux Falls,Economic/functional Service Center,Sioux Falls Anchor,Oriented,No,
-57033,Hartford,SD,Minnehaha,5947,43.61613,-96.96037,"Sioux Falls, SD",Sioux Falls,Economic/functional Service Center,Sioux Falls Anchor,Oriented,No,
-57034,Hudson,SD,Lincoln,720,43.12493,-96.54575,"Sioux Falls, SD",Sioux Falls,Economic/functional Service Center,Sioux Falls Anchor,Oriented,No,
-57035,Humboldt,SD,Minnehaha,1527,43.64651,-97.07627,"Sioux Falls, SD",Sioux Falls,Economic/functional Service Center,Sioux Falls Anchor,Oriented,No,
+57032,Harrisburg,SD,Lincoln,9558,43.42326,-96.68708,Sioux Falls,Sioux Falls,Economic/functional Service Center,Sioux Falls Anchor,Oriented,No,
+57033,Hartford,SD,Minnehaha,5947,43.61613,-96.96037,Sioux Falls,Sioux Falls,Economic/functional Service Center,Sioux Falls Anchor,Oriented,No,
+57034,Hudson,SD,Lincoln,720,43.12493,-96.54575,Sioux Falls,Sioux Falls,Economic/functional Service Center,Sioux Falls Anchor,Oriented,No,
+57035,Humboldt,SD,Minnehaha,1527,43.64651,-97.07627,Sioux Falls,Sioux Falls,Economic/functional Service Center,Sioux Falls Anchor,Oriented,No,
 57036,Hurley,SD,Turner,609,43.27067,-97.14364,Sioux Falls,Sioux Falls,Economic/functional Service Center,Sioux Falls Anchor,Oriented,No,
 57037,Irene,SD,Yankton,908,43.10146,-97.25318,Sioux Falls,Sioux Falls,Economic/functional Service Center,Sioux Falls Anchor,Oriented,No,
 57038,Jefferson,SD,Union,1713,42.57924,-96.57957,Sioux City,Sioux City,Economic/functional Service Center,Sioux Falls Anchor,Oriented,No,
-57039,Lennox,SD,Lincoln,3875,43.33659,-96.86755,"Sioux Falls, SD",Sioux Falls,Economic/functional Service Center,Sioux Falls Anchor,Oriented,No,
+57039,Lennox,SD,Lincoln,3875,43.33659,-96.86755,Sioux Falls,Sioux Falls,Economic/functional Service Center,Sioux Falls Anchor,Oriented,No,
 57040,Lesterville,SD,Yankton,231,43.06206,-97.58582,Sioux Falls,Sioux Falls,Economic/functional Service Center,Sioux Falls Anchor,Oriented,Yes,1.5x distance rule
 57041,Lyons,SD,Minnehaha,115,43.72184,-96.88415,Sioux Falls,Sioux Falls,Economic/functional Service Center,Sioux Falls Anchor,Oriented,No,
 57042,Madison,SD,Lake,7900,43.97744,-97.15133,Brookings,Brookings,Economic/functional Service Center,Sioux Falls Anchor,Oriented,Yes,1.5x distance rule
@@ -2245,7 +2245,7 @@ zip,town,state,county,population,lat,lng,community,service_center,sc_subtype,anc
 57050,Nunda,SD,Lake,186,44.15725,-97.01467,Brookings,Brookings,Economic/functional Service Center,Sioux Falls Anchor,Oriented,No,
 57051,Oldham,SD,Kingsbury,181,44.21741,-97.35066,Brookings,Brookings,Economic/functional Service Center,Sioux Falls Anchor,Oriented,No,
 57052,Olivet,SD,Hutchinson,420,43.29471,-97.7054,Mitchell,Sioux Falls,Economic/functional Service Center,Sioux Falls Anchor,Oriented,Yes,1.5x distance rule
-57053,Parker,SD,Turner,2132,43.40963,-97.13716,"Sioux Falls, SD",Sioux Falls,Economic/functional Service Center,Sioux Falls Anchor,Oriented,No,
+57053,Parker,SD,Turner,2132,43.40963,-97.13716,Sioux Falls,Sioux Falls,Economic/functional Service Center,Sioux Falls Anchor,Oriented,No,
 57054,Ramona,SD,Lake,698,44.12162,-97.25799,Brookings,Brookings,Economic/functional Service Center,Sioux Falls Anchor,Oriented,No,
 57055,Renner,SD,Minnehaha,1178,43.66638,-96.73973,Sioux Falls,Sioux Falls,Economic/functional Service Center,Sioux Falls Anchor,Oriented,No,
 57057,Rutland,SD,Lake,205,44.10261,-96.95717,Brookings,Brookings,Economic/functional Service Center,Sioux Falls Anchor,Oriented,No,
@@ -2254,24 +2254,24 @@ zip,town,state,county,population,lat,lng,community,service_center,sc_subtype,anc
 57061,Sinai,SD,Brookings,220,44.24452,-97.04399,Brookings,Brookings,Economic/functional Service Center,Sioux Falls Anchor,Oriented,No,
 57062,Springfield,SD,Bon Homme,2531,42.85046,-97.95327,Mitchell,Sioux Falls,Economic/functional Service Center,Sioux Falls Anchor,Oriented,Yes,1.5x distance rule
 57063,Tabor,SD,Bon Homme,814,42.92483,-97.68668,Mitchell,Sioux Falls,Economic/functional Service Center,Sioux Falls Anchor,Oriented,Yes,1.5x distance rule
-57064,Tea,SD,Lincoln,7619,43.45563,-96.87489,"Sioux Falls, SD",Sioux Falls,Economic/functional Service Center,Sioux Falls Anchor,Oriented,No,
+57064,Tea,SD,Lincoln,7619,43.45563,-96.87489,Sioux Falls,Sioux Falls,Economic/functional Service Center,Sioux Falls Anchor,Oriented,No,
 57065,Trent,SD,Moody,439,43.90041,-96.60631,Pipestone,Sioux Falls,Economic/functional Service Center,Sioux Falls Anchor,Oriented,No,
 57066,Tyndall,SD,Bon Homme,1401,42.98874,-97.86703,Mitchell,Sioux Falls,Economic/functional Service Center,Sioux Falls Anchor,Oriented,Yes,1.5x distance rule
 57067,Utica,SD,Yankton,314,43.04095,-97.47169,Sioux Falls,Sioux Falls,Economic/functional Service Center,Sioux Falls Anchor,Oriented,Yes,1.5x distance rule
 57068,Valley Springs,SD,Minnehaha,1699,43.57435,-96.49361,Sioux Falls,Sioux Falls,Economic/functional Service Center,Sioux Falls Anchor,Oriented,No,
 57069,Vermillion,SD,Clay,12937,42.84348,-96.98774,Sioux City,Sioux City,Economic/functional Service Center,Sioux Falls Anchor,Oriented,Yes,1.5x distance rule
-57070,Viborg,SD,Turner,1453,43.182,-97.1702,"Sioux Falls, SD",Sioux Falls,Economic/functional Service Center,Sioux Falls Anchor,Oriented,No,
+57070,Viborg,SD,Turner,1453,43.182,-97.1702,Sioux Falls,Sioux Falls,Economic/functional Service Center,Sioux Falls Anchor,Oriented,No,
 57071,Volga,SD,Brookings,3207,44.26986,-96.95934,Brookings,Brookings,Economic/functional Service Center,Sioux Falls Anchor,Oriented,No,
 57072,Volin,SD,Yankton,547,42.98747,-97.20363,Sioux Falls,Sioux Falls,Economic/functional Service Center,Sioux Falls Anchor,Oriented,Yes,1.5x distance rule
 57073,Wakonda,SD,Clay,516,43.00227,-97.05754,Sioux Falls,Sioux Falls,Economic/functional Service Center,Sioux Falls Anchor,Oriented,Yes,1.5x distance rule
 57075,Wentworth,SD,Lake,1237,43.99605,-96.96749,Brookings,Brookings,Economic/functional Service Center,Sioux Falls Anchor,Oriented,Yes,1.5x distance rule
 57076,Winfred,SD,Lake,373,43.97673,-97.35307,Brookings,Brookings,Economic/functional Service Center,Sioux Falls Anchor,Oriented,Yes,1.5x distance rule
-57077,Worthing,SD,Lincoln,1444,43.31574,-96.75699,"Sioux Falls, SD",Sioux Falls,Economic/functional Service Center,Sioux Falls Anchor,Oriented,No,
+57077,Worthing,SD,Lincoln,1444,43.31574,-96.75699,Sioux Falls,Sioux Falls,Economic/functional Service Center,Sioux Falls Anchor,Oriented,No,
 57078,Yankton,SD,Yankton,20547,42.91782,-97.44702,Sioux Falls,Sioux Falls,Economic/functional Service Center,Sioux Falls Anchor,Oriented,Yes,1.5x distance rule
 57103,Sioux Falls,SD,Minnehaha,35282,43.538,-96.69241,Sioux Falls,Sioux Falls,Economic/functional Service Center,Sioux Falls Anchor,Dedicated,No,
 57104,Sioux Falls,SD,Minnehaha,27406,43.6041,-96.70442,Sioux Falls,Sioux Falls,Economic/functional Service Center,Sioux Falls Anchor,Dedicated,No,
 57105,Sioux Falls,SD,Minnehaha,22764,43.52125,-96.73587,Sioux Falls,Sioux Falls,Economic/functional Service Center,Sioux Falls Anchor,Dedicated,No,
-57106,Sioux Falls,SD,Minnehaha,51780,43.50953,-96.83919,"Sioux Falls, SD",Sioux Falls,Economic/functional Service Center,Sioux Falls Anchor,Oriented,No,
+57106,Sioux Falls,SD,Minnehaha,51780,43.50953,-96.83919,Sioux Falls,Sioux Falls,Economic/functional Service Center,Sioux Falls Anchor,Oriented,No,
 57107,Sioux Falls,SD,Minnehaha,11655,43.59468,-96.81962,Sioux Falls,Sioux Falls,Economic/functional Service Center,Sioux Falls Anchor,Dedicated,No,
 57108,Sioux Falls,SD,Lincoln,32888,43.47776,-96.70571,Sioux Falls,Sioux Falls,Economic/functional Service Center,Sioux Falls Anchor,Dedicated,No,
 57110,Sioux Falls,SD,Minnehaha,22017,43.54445,-96.63812,Sioux Falls,Sioux Falls,Economic/functional Service Center,Sioux Falls Anchor,Dedicated,No,
