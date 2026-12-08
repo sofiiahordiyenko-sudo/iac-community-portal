@@ -524,22 +524,21 @@ function initFound(c) {
     landformSection.style.display = 'none';
   }
 
-  // Gallery — use town-seeded placeholder images
-  const seed  = c.town.replace(/\s+/g,'-').toLowerCase();
-  const acresPhrase = c.total_acres
-    ? `${c.total_acres.toLocaleString()} acres of ${c.state} landscape.`
-    : `a landscape in ${c.state}.`;
+  // Gallery: no real photos of the towns yet. The old random stock images
+  // (picsum.photos) were captioned as the town, which was misleading, so show
+  // a neutral placeholder until curated photos are added.
+  const esc = t => String(t).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  const placeholder = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="540" viewBox="0 0 900 540">` +
+    `<rect width="900" height="540" fill="#e8efe9"/>` +
+    `<path d="M0 420 L180 300 L300 380 L470 240 L640 360 L760 290 L900 370 L900 540 L0 540 Z" fill="#c9d8cc"/>` +
+    `<circle cx="720" cy="140" r="46" fill="#d6e3d8"/>` +
+    `<text x="450" y="235" text-anchor="middle" font-family="Arial, sans-serif" font-size="34" fill="#2e5e3a">${esc(c.town)}, ${esc(c.state)}</text>` +
+    `<text x="450" y="280" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#4d7a59">Community photos coming soon</text>` +
+    `</svg>`);
   const photos = [
-    { src: `https://picsum.photos/seed/${seed}1/900/540`,
-      cap: `Welcome to ${c.town}, ${c.state} — a community in the ${c.sc_name} Service Center.` },
-    { src: `https://picsum.photos/seed/${seed}2/900/540`,
-      cap: `${c.town} covers ${acresPhrase}` },
-    { src: `https://picsum.photos/seed/${seed}lake/900/540`,
-      cap: `Natural surroundings contribute to quality of life in ${c.town}.` },
-    { src: `https://picsum.photos/seed/${seed}main/900/540`,
-      cap: `Community life and local identity define ${c.town}.` },
-    { src: `https://picsum.photos/seed/${seed}heritage/900/540`,
-      cap: `${c.town} is part of the Minneapolis–St Paul Information Age Community.` },
+    { src: placeholder,
+      cap: `${c.town}, ${c.state}: a community in the ${c.sc_name} Service Center.` },
   ];
 
   let cur = 0;
@@ -561,6 +560,12 @@ function initFound(c) {
     cntEl.textContent = `${i+1} of ${photos.length}`;
     document.querySelectorAll('.dot').forEach((d,j) =>
       d.classList.toggle('active', j===i));
+  }
+
+  if (photos.length < 2) {
+    document.getElementById('gal-prev').style.display = 'none';
+    document.getElementById('gal-next').style.display = 'none';
+    dotsEl.style.display = 'none';
   }
 
   window.galNav = dir => {
