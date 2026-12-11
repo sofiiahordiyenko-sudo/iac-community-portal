@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IAC — Find Your Community</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; font-family: 'Inter', Arial, sans-serif; overflow: hidden; }
+
+    /* ── SCREEN 1: Welcome ── */
+    #screen-welcome {
+      position: fixed; inset: 0; z-index: 10;
+      background: #003580;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      padding: 2rem;
+      transition: opacity 0.8s ease;
+    }
+    #screen-welcome.fade-out { opacity: 0; pointer-events: none; }
+
+    .welcome-title {
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      font-weight: 900;
+      color: #ffffff;
+      text-align: center;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      line-height: 1.2;
+      margin-bottom: 1.8rem;
+      text-shadow: 0 2px 16px rgba(0,0,0,0.3);
+    }
+    .welcome-tagline {
+      font-size: clamp(1rem, 2vw, 1.35rem);
+      font-style: italic;
+      color: #d6edf8;
+      text-align: center;
+      max-width: 760px;
+      line-height: 1.6;
+      margin-bottom: 2.4rem;
+    }
+    .welcome-prompt {
+      font-size: clamp(1rem, 1.8vw, 1.25rem);
+      color: #d6edf8;
+      text-align: center;
+      margin-bottom: 1.2rem;
+      font-weight: 500;
+    }
+    .search-wrap {
+      display: flex; gap: 0.6rem;
+      width: 100%; max-width: 580px;
+    }
+    #city-input {
+      flex: 1;
+      padding: 0.9rem 1.2rem;
+      font-size: 1.1rem;
+      border-radius: 10px;
+      border: 2px solid #0066cc;
+      background: #004a99;
+      color: #fff;
+      outline: none;
+      font-family: inherit;
+    }
+    #city-input::placeholder { color: rgba(255,255,255,0.6); }
+    #city-input:focus { border-color: #85d4f5; background: #005bb8; }
+    #search-btn {
+      padding: 0.9rem 1.6rem;
+      background: #1c5f7a;
+      color: #fff;
+      border: none; border-radius: 10px;
+      font-size: 1rem; font-weight: 700;
+      cursor: pointer; font-family: inherit;
+      transition: background 0.2s;
+    }
+    #search-btn:hover { background: #164a5f; }
+    .welcome-hint {
+      margin-top: 1.4rem;
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.55);
+      text-align: center;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    /* ── SCREEN 2: Map ── */
+    #screen-map {
+      position: fixed; inset: 0; z-index: 5;
+      display: flex; flex-direction: column;
+      opacity: 0; transition: opacity 0.8s ease;
+      pointer-events: none;
+    }
+    #screen-map.visible { opacity: 1; pointer-events: all; }
+
+    /* Map container */
+    #map { flex: 1; min-width: 0; }
+
+    /* Flag popup (searched city) */
+    .flag-popup-wrap .leaflet-popup-content-wrapper {
+      border-radius: 10px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.18);
+      padding: 2px;
+    }
+    .flag-popup-wrap .leaflet-popup-content {
+      margin: 0.7rem 0.9rem;
+      min-width: 150px;
+    }
+    .fp-city { font-size: 0.95rem; font-weight: 800; margin-bottom: 0.3rem; }
+    .fp-status-active { color: #16a34a; font-weight: 700; font-size: 0.82rem; }
+    .fp-status-inactive { color: #dc2626; font-weight: 700; font-size: 0.82rem; }
+    .fp-portal-link {
+      display: inline-block;
+      margin-top: 0.5rem;
+      color: #0066cc;
+      font-size: 0.8rem; font-weight: 600;
+      cursor: pointer; font-family: inherit;
+      text-decoration: none;
+    }
+    .fp-portal-link:hover { text-decoration: underline; }
+
+    /* Control bar — full-height vertical bar on the map's right edge,
+       green-themed to match the "Active IAC" map fill */
+    #legend {
+      width: 220px; flex-shrink: 0; height: 100%;
+      background: linear-gradient(180deg, #16a34a 0%, #0f6b30 100%);
+      padding: 1rem 1.1rem;
+      color: #fff;
+      font-size: 0.8rem;
+      display: flex; flex-direction: column;
+      gap: 0.5rem;
+      overflow-y: auto;
+      box-shadow: -2px 0 10px rgba(0,0,0,0.18);
+    }
+    .legend-row { display: flex; align-items: center; gap: 0.5rem; }
+    .legend-dot {
+      width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0;
+      border: 1.5px solid #ffffff;
+    }
+    .legend-controls {
+      display: flex; flex-direction: column; gap: 0.5rem;
+      margin-top: auto; padding-top: 0.5rem;
+      border-top: 1px solid rgba(255,255,255,0.25);
+    }
+    .legend-zoom-row { display: flex; align-items: center; gap: 0.5rem; }
+    .legend-zoom-btn {
+      width: 28px; height: 28px;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.3);
+      color: #fff; border-radius: 6px;
+      font-size: 1rem; font-weight: 700;
+      cursor: pointer; font-family: inherit;
+      transition: background 0.2s;
+    }
+    .legend-zoom-btn:hover { background: rgba(255,255,255,0.25); }
+    .legend-new-search-btn {
+      width: 100%;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.3);
+      color: #fff; border-radius: 6px;
+      padding: 0.4rem 0.6rem;
+      font-size: 0.8rem; font-weight: 700;
+      cursor: pointer; font-family: inherit;
+      transition: background 0.2s;
+    }
+    .legend-new-search-btn:hover { background: rgba(255,255,255,0.25); }
+    .sc-tooltip {
+      background: rgba(28,95,122,0.85) !important;
+      border: none !important;
+      color: #fff !important;
+      font-size: 0.7rem !important;
+      font-weight: 600 !important;
+      padding: 2px 6px !important;
+      border-radius: 4px !important;
+      white-space: nowrap !important;
+      box-shadow: none !important;
+    }
+    .sc-tooltip::before { display: none !important; }
+    .sc-town-label {
+      background: rgba(0,53,128,0.88) !important;
+      border: 1px solid rgba(255,255,255,0.4) !important;
+      color: #fff !important;
+      font-size: 0.85rem !important;
+      font-weight: 800 !important;
+      padding: 3px 8px !important;
+      border-radius: 5px !important;
+      white-space: nowrap !important;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.35) !important;
+      cursor: pointer;
+      pointer-events: auto !important;
+    }
+    .sc-town-label::before { display: none !important; }
+
+    /* ── Same-name disambiguation picker ── */
+    #picker-overlay {
+      position: fixed; inset: 0; z-index: 9999;
+      background: rgba(0,0,0,0.55);
+      display: flex; align-items: center; justify-content: center;
+      padding: 1.5rem;
+    }
+    #picker-overlay[hidden] { display: none; }
+    #picker-box {
+      background: #fff;
+      border-radius: 12px;
+      padding: 1.5rem;
+      width: 100%; max-width: 420px;
+      max-height: 80vh;
+      display: flex; flex-direction: column;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    }
+    #picker-title {
+      font-size: 1rem; font-weight: 800; color: #1c5f7a;
+      margin-bottom: 1rem;
+    }
+    #picker-list {
+      overflow-y: auto;
+      display: flex; flex-direction: column; gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+    .picker-item {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 0.75rem;
+      background: #f2f8fb;
+      border: 1.5px solid #d5e8f0;
+      border-radius: 8px;
+      padding: 0.65rem 0.9rem;
+      font-family: inherit;
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .picker-item:hover { background: #e2f1f8; border-color: #4ba3d4; }
+    .picker-item-city { font-size: 0.95rem; font-weight: 700; color: #1a1a2e; }
+    .picker-item-pop { font-size: 0.8rem; color: #666; white-space: nowrap; }
+    #picker-cancel {
+      align-self: flex-end;
+      background: none;
+      border: none;
+      color: #888;
+      font-size: 0.85rem; font-weight: 600;
+      cursor: pointer; font-family: inherit;
+      padding: 0.4rem 0.8rem;
+    }
+    #picker-cancel:hover { color: #333; }
+  </style>
+</head>
+<body>
+
+<img src="files/LENS_LOGO_recolored.png" alt="" style="position:fixed; top:16px; left:20px; height:42px; z-index:20;" />
+
+<!-- SCREEN 1: Welcome -->
+<div id="screen-welcome">
+  <a href="../iac_home.html" style="position:fixed; bottom:20px; right:20px; color:#fff; font-size:0.85rem; font-weight:700; text-decoration:none; background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.3); border-radius:6px; padding:0.5rem 0.9rem;">← Back to Home Page</a>
+  <div class="welcome-title">Welcome to the<br>Information Age Community</div>
+  <div class="welcome-tagline">A community-governed network based upon the concepts of collaboration, critical mass and data-based decision making.</div>
+  <div class="welcome-prompt">Want to know more? Find an IAC Community, enter it here</div>
+  <div class="search-wrap">
+    <input id="city-input" type="text" placeholder="Enter city name or ZIP code..." autocomplete="off" />
+    <button id="search-btn" onclick="doSearch()">Search</button>
+  </div>
+</div>
+
+<!-- SCREEN 2: Map -->
+<div id="screen-map">
+  <div style="flex:1; display:flex; flex-direction:row;">
+    <div id="map"></div>
+    <div id="legend">
+      <div class="legend-row"><div class="legend-dot" style="background:#16a34a;"></div> Active IAC (Minneapolis-St Paul)</div>
+      <div class="legend-row"><div class="legend-dot" style="background:#dc2626;"></div> IAC not yet active</div>
+      <div class="legend-row"><div class="legend-dot" style="background:#4ba3d4;"></div> Service Center location</div>
+      <div class="legend-row"><div class="legend-dot" style="background:rgba(22,163,74,0.18); border:1px solid #16a34a; border-radius:2px;"></div> IAC full service area</div>
+      <div class="legend-controls">
+        <div class="legend-zoom-row">
+          <button class="legend-zoom-btn" onclick="map.zoomIn()" title="Zoom in">+</button>
+          <button class="legend-zoom-btn" onclick="map.zoomOut()" title="Zoom out">−</button>
+        </div>
+        <!-- One-button toggle IAC map <-> Community map (John, 7 Nov). Depends
+             on display scale: zoomed in, it opens the Community nearest the
+             map centre; zoomed out, it asks you to zoom in. -->
+        <button id="community-toggle-btn" class="legend-new-search-btn" style="background:#2e7d4f;" disabled
+                title="Zoom in to a Community to open its map">Zoom in for Community Map</button>
+        <a id="access-community-btn" class="legend-new-search-btn" style="display:none; box-sizing:border-box; text-align:center; text-decoration:none; background:#1e88e5;" href="#">Access Community Page →</a>
+        <a class="legend-new-search-btn" style="display:block; box-sizing:border-box; text-align:center; text-decoration:none;" href="../community-profile.html?scid=all">IAC Profile Page</a>
+        <button class="legend-new-search-btn" onclick="goBack()">← New Search</button>
+        <a class="legend-new-search-btn" style="display:block; box-sizing:border-box; text-align:center; text-decoration:none;" href="../iac_home.html">← Back to Home Page</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Same-name disambiguation picker -->
+<div id="picker-overlay" hidden>
+  <div id="picker-box">
+    <div id="picker-title">Multiple towns match — which one did you mean?</div>
+    <div id="picker-list"></div>
+    <button id="picker-cancel" onclick="hidePicker()">Cancel</button>
+  </div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+
+// ── DATA ──
+const SC_LOCATIONS = {"18": {"name": "Des Moines Service Center", "lat": 41.58448, "lng": -93.62152, "anchor_zip": "50309", "anchor_town": "Des Moines"}, "24": {"name": "Fort Dodge Service Center", "lat": 42.49244, "lng": -94.18967, "anchor_zip": "50501", "anchor_town": "Fort Dodge"}, "105": {"name": "Cedar Rapids Service Center", "lat": 42.02272, "lng": -91.66001, "anchor_zip": "52402", "anchor_town": "Cedar Rapids"}, "44": {"name": "Mason City Service Center", "lat": 43.15389, "lng": -93.20006, "anchor_zip": "50401", "anchor_town": "Mason City"}, "8": {"name": "Blue Earth Service Center", "lat": 43.62142, "lng": -94.10734, "anchor_zip": "56013", "anchor_town": "Blue Earth"}, "5": {"name": "Austin Service Center", "lat": 43.6827, "lng": -92.99148, "anchor_zip": "55912", "anchor_town": "Austin"}, "60": {"name": "Rochester Service Center", "lat": 44.07679, "lng": -92.5018, "anchor_zip": "55901", "anchor_town": "Rochester"}, "115": {"name": "Preston Service Center", "lat": 43.62913, "lng": -92.13282, "anchor_zip": "55965", "anchor_town": "Preston"}, "63": {"name": "Sioux Falls Service Center", "lat": 43.538, "lng": -96.69241, "anchor_zip": "57103", "anchor_town": "Sioux Falls"}, "107": {"name": "Dubuque Service Center", "lat": 42.54819, "lng": -90.69348, "anchor_zip": "52001", "anchor_town": "Dubuque"}, "62": {"name": "Sioux City Service Center", "lat": 42.49413, "lng": -96.39361, "anchor_zip": "51101", "anchor_town": "Sioux City"}, "106": {"name": "Davenport Service Center", "lat": 41.58918, "lng": -90.62553, "anchor_zip": "52806", "anchor_town": "Davenport"}, "39": {"name": "La Crosse Service Center", "lat": 43.80199, "lng": -91.14559, "anchor_zip": "54601", "anchor_town": "La Crosse"}, "46": {"name": "Minneapolis\u2013St. Paul Service Center", "lat": 45.33359, "lng": -93.5679, "anchor_zip": "55330", "anchor_town": "Elk River"}, "55": {"name": "Pine City Service Center", "lat": 45.83263, "lng": -92.90584, "anchor_zip": "55063", "anchor_town": "Pine City"}, "22": {"name": "Eau Claire Service Center", "lat": 44.7432, "lng": -91.50899, "anchor_zip": "54701", "anchor_town": "Eau Claire"}, "124": {"name": "Wausau Service Center", "lat": 44.96647, "lng": -89.70794, "anchor_zip": "54401", "anchor_town": "Wausau"}, "121": {"name": "Stevens Point Service Center", "lat": 44.51935, "lng": -89.63678, "anchor_zip": "54481", "anchor_town": "Stevens Point"}, "108": {"name": "Duluth-Superior Service Center", "lat": 46.83767, "lng": -92.21993, "anchor_zip": "55811", "anchor_town": "Duluth"}, "32": {"name": "Hayward Service Center", "lat": 46.0251, "lng": -91.29494, "anchor_zip": "54843", "anchor_town": "Hayward"}, "71": {"name": "Wabasha Service Center", "lat": 44.35375, "lng": -92.06518, "anchor_zip": "55981", "anchor_town": "Wabasha"}, "80": {"name": "Winona Service Center", "lat": 43.98469, "lng": -91.63143, "anchor_zip": "55987", "anchor_town": "Winona"}, "125": {"name": "Woodbury Service Center", "lat": 44.91998, "lng": -92.94388, "anchor_zip": "55125", "anchor_town": "Woodbury"}, "101": {"name": "Anoka Service Center", "lat": 45.41413, "lng": -93.3849, "anchor_zip": "55070", "anchor_town": "Saint Francis"}, "117": {"name": "Riverdale Service Center", "lat": 45.28872, "lng": -93.42333, "anchor_zip": "55303", "anchor_town": "Anoka"}, "26": {"name": "Faribault Service Center", "lat": 44.2973, "lng": -93.27414, "anchor_zip": "55021", "anchor_town": "Faribault"}, "104": {"name": "Burnsville Service Center", "lat": 44.77673, "lng": -93.27491, "anchor_zip": "55337", "anchor_town": "Burnsville"}, "111": {"name": "Forest Lake Service Center", "lat": 45.26391, "lng": -93.0212, "anchor_zip": "55025", "anchor_town": "Forest Lake"}, "112": {"name": "Hastings Service Center", "lat": 44.71139, "lng": -92.8585, "anchor_zip": "55033", "anchor_town": "Hastings"}, "114": {"name": "Maplewood Service Center", "lat": 44.93972, "lng": -93.0066, "anchor_zip": "55119", "anchor_town": "Maplewood / Oakdale / St. Paul edge"}, "52": {"name": "Owatonna Service Center", "lat": 44.05966, "lng": -93.22639, "anchor_zip": "55060", "anchor_town": "Owatonna"}, "113": {"name": "MOA Service Center", "lat": 44.93484, "lng": -93.25263, "anchor_zip": "55407", "anchor_town": "Minneapolis"}, "122": {"name": "Stillwater Service Center", "lat": 45.07446, "lng": -92.84006, "anchor_zip": "55082", "anchor_town": "Stillwater"}, "118": {"name": "Rosedale Service Center", "lat": 44.95423, "lng": -93.16283, "anchor_zip": "55104", "anchor_town": "Saint Paul"}, "116": {"name": "Ridgedale Service Center", "lat": 44.94961, "lng": -93.34157, "anchor_zip": "55416", "anchor_town": "Minneapolis"}, "64": {"name": "St Cloud Service Center", "lat": 45.48718, "lng": -94.24307, "anchor_zip": "56301", "anchor_town": "St Cloud"}, "120": {"name": "Southdale Service Center", "lat": 44.87663, "lng": -93.28144, "anchor_zip": "55423", "anchor_town": "Richfield"}, "42": {"name": "Marshall Service Center", "lat": 44.44121, "lng": -95.75906, "anchor_zip": "56258", "anchor_town": "Marshall"}, "102": {"name": "Arbor Lakes Service Center", "lat": 45.12834, "lng": -93.44837, "anchor_zip": "55369", "anchor_town": "Osseo"}, "109": {"name": "Eden Prairie Service Center", "lat": 44.82931, "lng": -93.46638, "anchor_zip": "55347", "anchor_town": "Eden Prairie"}, "41": {"name": "Mankato Service Center", "lat": 44.13193, "lng": -93.97789, "anchor_zip": "56001", "anchor_town": "Mankato"}, "103": {"name": "Buffalo Service Center", "lat": 45.08779, "lng": -93.72282, "anchor_zip": "55373", "anchor_town": "Rockford"}, "123": {"name": "Waconia Service Center", "lat": 44.85643, "lng": -93.77903, "anchor_zip": "55387", "anchor_town": "Waconia"}, "119": {"name": "Shakopee Service Center", "lat": 44.75492, "lng": -93.51713, "anchor_zip": "55379", "anchor_town": "Shakopee"}, "29": {"name": "Grand Marais Service Center", "lat": 47.96201, "lng": -90.55792, "anchor_zip": "55604", "anchor_town": "Grand Marais"}, "23": {"name": "Ely Service Center", "lat": 47.98832, "lng": -91.7489, "anchor_zip": "55731", "anchor_town": "Ely"}, "37": {"name": "International Falls Service Center", "lat": 48.53122, "lng": -93.13224, "anchor_zip": "56649", "anchor_town": "International Falls"}, "9": {"name": "Brainerd Service Center", "lat": 46.32259, "lng": -94.11974, "anchor_zip": "56401", "anchor_town": "Brainerd"}, "10": {"name": "Brookings Service Center", "lat": 44.31588, "lng": -96.79518, "anchor_zip": "57006", "anchor_town": "Brookings"}, "76": {"name": "Willmar Service Center", "lat": 45.10181, "lng": -95.04226, "anchor_zip": "56201", "anchor_town": "Willmar"}, "3": {"name": "Alexandria Service Center", "lat": 45.87047, "lng": -95.38985, "anchor_zip": "56308", "anchor_town": "Alexandria"}, "75": {"name": "Watertown Service Center", "lat": 44.93412, "lng": -97.09424, "anchor_zip": "57201", "anchor_town": "Watertown"}, "110": {"name": "Fargo Service Center", "lat": 46.85639, "lng": -96.82234, "anchor_zip": "58103", "anchor_town": "Fargo"}, "6": {"name": "Bemidji Service Center", "lat": 47.50985, "lng": -94.84921, "anchor_zip": "56601", "anchor_town": "Bemidji"}, "28": {"name": "Grand Forks Service Center", "lat": 47.86938, "lng": -97.14013, "anchor_zip": "58201", "anchor_town": "Grand Forks"}, "73": {"name": "Warroad Service Center", "lat": 48.80879, "lng": -95.34167, "anchor_zip": "56763", "anchor_town": "Warroad"}, "66": {"name": "Thief River Falls Service Center", "lat": 48.12021, "lng": -96.1994, "anchor_zip": "56701", "anchor_town": "Thief River Falls"}, "31": {"name": "Hallock Service Center", "lat": 48.78736, "lng": -96.99149, "anchor_zip": "56728", "anchor_town": "Hallock"}, "1": {"name": "Aberdeen Service Center", "lat": 45.4753, "lng": -98.53042, "anchor_zip": "57401", "anchor_town": "Aberdeen"}};
+
+// Active portal SCID mapping (SC portal IDs for active cities)
+// Minneapolis-St Paul = SCID 46, Brainerd = SCID 9, Austin = SCID 5
+const PORTAL_SCID = {
+  'Minneapolis-St Paul': { scid: '46', zip: '55401' },
+  'Brainerd': { scid: '9', zip: '56401' },
+  'Austin': { scid: '5', zip: '55912' }
+};
+
+// Finds the closest Service Center to a lat/lon, within ~170 miles (2.5°).
+// Longitude degrees are scaled by cos(lat) so distance is roughly isotropic.
+function nearestServiceCenter(lat, lon) {
+  let best = null;
+  Object.entries(SC_LOCATIONS).forEach(([scid, sc]) => {
+    const dLat = sc.lat - lat;
+    const dLon = (sc.lng - lon) * Math.cos(lat * Math.PI / 180);
+    const distDeg = Math.sqrt(dLat * dLat + dLon * dLon);
+    if (!best || distDeg < best.distDeg) {
+      best = { scid, sc, distDeg };
+    }
+  });
+  if (best && best.distDeg <= 2.5) return best;
+  return null;
+}
+
+// ── JURISDICTION (ZIP → SCID) LOOKUP ──
+let zipToScid = {};
+
+async function loadZipToScid() {
+  const resp = await fetch('files/service_centers.json');
+  if (!resp.ok) throw new Error('Could not load service center data');
+  const SC_DATA = await resp.json();
+  Object.entries(SC_DATA).forEach(([scid, sc]) => {
+    (sc.zips || []).forEach(z => { zipToScid[z.zip] = scid; });
+  });
+}
+
+loadZipToScid().catch(() => null);
+
+// Resolves the portal target for a record: prefer the actual trade-area
+// jurisdiction (by ZIP) over pure geographic proximity, since Service Center
+// boundaries don't always follow a strict nearest-neighbor split.
+function resolvePortalTarget(record, lat, lon) {
+  const zip = record.representative_zip;
+  if (zip && zipToScid[zip]) {
+    const scid = zipToScid[zip];
+    const sc = SC_LOCATIONS[scid];
+    if (sc) return { scid, sc };
+  }
+  return nearestServiceCenter(lat, lon);
+}
+
+// ── MAP INIT ──
+const map = L.map('map', {
+  center: [44.5, -96.0],
+  zoom: 5,
+  zoomControl: false
+});
+
+// CARTO basemaps now need an API key (tiles show "API KEY REQUIRED"), so use
+// Esri's light grey canvas, the same provider as the Neighbourhood map.
+L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+  attribution: 'Tiles &copy; Esri',
+  maxZoom: 16
+}).addTo(map);
+
+// ── IAC BOUNDARY POLYGONS ──
+// Precomputed convex hulls (see scripts/build_iac_boundaries.py) — the raw
+// zip-derived geojson files are 150+ MB total and too slow (Seattle alone
+// is 1.7M vertices) to fetch and process in the browser on every page load.
+function loadIACPolygons() {
+  fetch("files/iac_boundaries.json")
+    .then(function(response) {
+      if (!response.ok) throw new Error("Could not load iac_boundaries.json");
+      return response.json();
+    })
+    .then(function(boundaries) {
+      Object.entries(boundaries).forEach(function(entry) {
+        const iacName = entry[0];
+        const points = entry[1];
+
+        // Minneapolis-St Paul (ours) gets its own accurate, current-data
+        // boundary from drawServiceAreaBubble() below — this file's copy is
+        // a stale convex hull from the old geojson dump, so skip it here to
+        // avoid drawing two conflicting shapes on top of each other.
+        if (iacName === "Minneapolis-St Paul") return;
+
+        L.polygon(points, {
+          color: "#dc2626",
+          weight: 1.5,
+          fillColor: "#dc2626",
+          fillOpacity: 0.06,
+          opacity: 0.6
+        }).bindTooltip(iacName + " IAC", {
+          permanent: false,
+          direction: "center"
+        }).addTo(map);
+      });
+    })
+    .catch(function(error) {
+      console.warn("Could not load IAC boundaries:", error);
+    });
+}
+
+loadIACPolygons();
+
+// ── IAC FULL SERVICE AREA ──
+// Real dissolved footprint (files/iac_full_service_area.json), precomputed
+// from the true zip-level boundary by scripts/build_service_area.py —
+// traces the IAC's actual edge, so gaps like Bismarck/Minot/Tomah (never
+// part of the IAC) are correctly excluded. A convex hull of SC anchor
+// points can't do that; it's blind to real gaps and always overshoots to
+// the outermost points. Falls back to that old convex hull only if the
+// precomputed file can't be loaded.
+function drawServiceAreaBubble() {
+  const style = {
+    color: '#ffffff',
+    weight: 1.5,
+    fillColor: '#16a34a',
+    fillOpacity: 0.07,
+    interactive: false
+  };
+
+  fetch('files/iac_full_service_area.json')
+    .then(r => { if (!r.ok) throw new Error('missing'); return r.json(); })
+    .then(rings => { rings.forEach(ringSet => L.polygon(ringSet, style).addTo(map)); })
+    .catch(() => drawConvexHullFallback());
+
+  function drawConvexHullFallback() {
+    const points = Object.values(SC_LOCATIONS).map(sc => [sc.lat, sc.lng]);
+
+    // Andrew's monotone chain convex hull
+    function cross(o, a, b) {
+      return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+    }
+    const sorted = points.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    const lower = [];
+    for (const p of sorted) {
+      while (lower.length >= 2 && cross(lower[lower.length - 2], lower[lower.length - 1], p) <= 0) lower.pop();
+      lower.push(p);
+    }
+    const upper = [];
+    for (let i = sorted.length - 1; i >= 0; i--) {
+      const p = sorted[i];
+      while (upper.length >= 2 && cross(upper[upper.length - 2], upper[upper.length - 1], p) <= 0) upper.pop();
+      upper.push(p);
+    }
+    lower.pop();
+    upper.pop();
+    const hull = lower.concat(upper);
+
+    L.polygon(hull, style).addTo(map);
+  }
+}
+
+drawServiceAreaBubble();
+
+// ── SC CENTER DOTS ──
+// Big permanent labels only appear once zoomed in past this level — at the
+// national zoom-out, 70 always-on labels overlap and block each other's
+// clicks, so below the threshold we fall back to a small hover-only label.
+// The circle marker itself is always clickable regardless of zoom.
+const TOWN_LABEL_ZOOM = 7;
+const scMarkers = {};
+const scLabelState = {};
+Object.entries(SC_LOCATIONS).forEach(([scid, sc]) => {
+  const isActive = sc.name.includes('Minneapolis-St Paul');
+  const color = isActive ? '#16a34a' : '#4ba3d4';
+  const radius = isActive ? 9 : 5;
+  const marker = L.circleMarker([sc.lat, sc.lng], {
+    radius: radius,
+    fillColor: color,
+    color: '#fff',
+    weight: 2,
+    fillOpacity: 0.9
+  }).addTo(map);
+  // Click-through to that community's neighborhood/town view, mirroring the
+  // drill-down behavior on "View the Neighborhood" — works at any zoom level.
+  const goToNeighborhood = function() {
+    window.location.href = 'files/neighborhood-map.html?scid=' + scid + '&zip=' + sc.anchor_zip + '&view=neighborhood';
+  };
+  marker.on('add', function() {
+    var el = marker.getElement();
+    if (el) el.style.cursor = 'pointer';
+  });
+  marker.on('tooltipopen', function(e) {
+    var el = e.tooltip.getElement();
+    if (el) el.onclick = goToNeighborhood;
+  });
+  marker.on('click', goToNeighborhood);
+  marker.bindTooltip(sc.name.replace(' Service Center', ''), {
+    permanent: false, direction: 'top', className: 'sc-tooltip',
+    offset: [0, -radius]
+  });
+  scMarkers[scid] = marker;
+  scLabelState[scid] = 'small';
+
+  marker._setBigLabel = function() {
+    marker.unbindTooltip();
+    marker.bindTooltip(sc.anchor_town || sc.name.replace(' Service Center', ''), {
+      permanent: true, direction: 'top', className: 'sc-town-label',
+      offset: [0, -radius - 10]
+    });
+    scLabelState[scid] = 'big';
+  };
+  marker._setSmallLabel = function() {
+    marker.unbindTooltip();
+    marker.bindTooltip(sc.name.replace(' Service Center', ''), {
+      permanent: false, direction: 'top', className: 'sc-tooltip',
+      offset: [0, -radius]
+    });
+    scLabelState[scid] = 'small';
+  };
+});
+
+function updateTownLabels() {
+  const big = map.getZoom() >= TOWN_LABEL_ZOOM;
+  Object.values(scMarkers).forEach(function(marker) {
+    if (big && marker._setBigLabel) marker._setBigLabel();
+    else if (!big && marker._setSmallLabel) marker._setSmallLabel();
+  });
+}
+map.on('zoomend', updateTownLabels);
+updateTownLabels();
+
+// ── COMMUNITY MAP TOGGLE (scale-based) ──
+// At Community scale (zoom >= TOWN_LABEL_ZOOM) the button opens the
+// Community map for the Service Center nearest the map centre; further out
+// it is disabled, because at that scale there is no single Community in view.
+let toggleTarget = null;
+function updateCommunityToggle() {
+  const btn = document.getElementById('community-toggle-btn');
+  if (!btn) return;
+  const c = map.getCenter();
+  toggleTarget = map.getZoom() >= TOWN_LABEL_ZOOM ? nearestServiceCenter(c.lat, c.lng) : null;
+  if (toggleTarget) {
+    const town = toggleTarget.sc.anchor_town || toggleTarget.sc.name.replace(' Service Center', '');
+    btn.textContent = 'Community Map: ' + town + ' ⇄';
+    btn.title = 'Switch to the ' + toggleTarget.sc.name + ' Community map';
+    btn.disabled = false;
+    btn.style.opacity = '1';
+  } else {
+    btn.textContent = 'Zoom in for Community Map';
+    btn.title = 'Zoom in to a Community to open its map';
+    btn.disabled = true;
+    btn.style.opacity = '0.6';
+  }
+}
+document.getElementById('community-toggle-btn').addEventListener('click', function() {
+  if (!toggleTarget) return;
+  window.location.href = 'files/neighborhood-map.html?scid=' + toggleTarget.scid +
+    '&zip=' + toggleTarget.sc.anchor_zip + '&view=neighborhood';
+});
+map.on('moveend', updateCommunityToggle);
+updateCommunityToggle();
+
+// ── SEARCH MARKER ──
+let searchMarker = null;
+let highlightedScid = null;
+
+function clearHighlight() {
+  if (highlightedScid !== null) {
+    const sc = SC_LOCATIONS[highlightedScid];
+    if (sc) {
+      const isActive = sc.name.includes('Minneapolis-St Paul');
+      scMarkers[highlightedScid].setStyle({
+        fillColor: isActive ? '#16a34a' : '#4ba3d4',
+        radius: isActive ? 9 : 5
+      });
+    }
+    highlightedScid = null;
+  }
+  if (searchMarker) { map.removeLayer(searchMarker); searchMarker = null; }
+  document.getElementById('access-community-btn').style.display = 'none';
+}
+
+function showResult(record) {
+  clearHighlight();
+  const active = record.service_status === 'Active';
+  const lat = Number(record.lat);
+  const lon = Number(record.lon);
+  const target = resolvePortalTarget(record, lat, lon);
+
+  // Flag marker at searched city
+  const flagIcon = L.divIcon({
+    html: '<div style="font-size:28px;line-height:1;filter:drop-shadow(0 1px 3px rgba(0,0,0,0.5));">🚩</div>',
+    iconSize: [32, 32], iconAnchor: [5, 32], popupAnchor: [10, -28], className: ''
+  });
+  searchMarker = L.marker([lat, lon], { icon: flagIcon }).addTo(map);
+
+  // Highlight the SC dot for this town's resolved Service Center
+  if (target) {
+    const scid = target.scid;
+    highlightedScid = scid;
+    scMarkers[scid].setStyle({
+      fillColor: active ? '#16a34a' : '#dc2626',
+      radius: 20,
+      weight: 3,
+      color: '#fff'
+    });
+    scMarkers[scid].openTooltip();
+  }
+
+  map.fitBounds([[24.4, -125.0], [49.6, -66.9]], { animate: true, duration: 1 });
+
+  // Popup on the flag itself — replaces the old white result panel
+  let popupHtml = '<div class="fp-city">' + record.city + ', ' + record.state + '</div>';
+  const accessBtn = document.getElementById('access-community-btn');
+  if (active) {
+    popupHtml += '<div class="fp-status-active">● Active IAC</div>';
+    if (target) {
+      const zip = record.representative_zip || target.sc.anchor_zip;
+      accessBtn.href = '../portal.html?scid=' + target.scid + '&zip=' + zip;
+      accessBtn.style.display = 'block';
+    } else {
+      accessBtn.style.display = 'none';
+    }
+  } else {
+    popupHtml += '<div class="fp-status-inactive">● IAC not yet active</div>';
+    accessBtn.style.display = 'none';
+  }
+
+  searchMarker.bindPopup(popupHtml, { className: 'flag-popup-wrap', closeButton: true }).openPopup();
+}
+
+// ── TOWN INDEX ──
+let townIndex = null;
+
+async function loadTownIndex() {
+  const resp = await fetch('iac_town_lookup_index.json');
+  if (!resp.ok) throw new Error('Could not load town index');
+  townIndex = await resp.json();
+}
+
+function normalize(s) {
+  let n = String(s || '').trim().toLowerCase().replace(/\./g, '').replace(/,/g, '').replace(/\s+/g, ' ');
+  n = n.replace(/^st /, 'saint ');
+  n = n.replace(/^ste /, 'sainte ');
+  n = n.replace(/^mt /, 'mount ');
+  n = n.replace(/^ft /, 'fort ');
+  return n;
+}
+
+// Among ambiguous matches (same city name in many states), the largest/
+// most prominent town should win — e.g. "Washington" -> DC, not Washington, AR.
+function mostProminent(matches) {
+  if (!matches.length) return null;
+  return matches.reduce((best, r) =>
+    (r.total_town_population || 0) > (best.total_town_population || 0) ? r : best
+  );
+}
+
+// Resolves a search query to one of:
+//   { type: 'single', record }     — unambiguous, proceed straight to the map
+//   { type: 'ambiguous', matches } — same city name in multiple states, let the user pick
+//   { type: 'none' }               — no match found
+function resolveQuery(query) {
+  if (!townIndex) return { type: 'none' };
+  const q = normalize(query);
+  if (!q) return { type: 'none' };
+
+  // Exact "city, state" search_key match — unambiguous, skips the picker
+  let match = townIndex.find(r => normalize(r.search_key) === q);
+  if (match) return { type: 'single', record: match };
+
+  // City + state typed without a comma — unambiguous, skips the picker
+  match = townIndex.find(r => normalize(r.city + ' ' + r.state) === q);
+  if (match) return { type: 'single', record: match };
+
+  // ZIP code — unambiguous, skips the picker
+  match = townIndex.find(r => String(r.representative_zip) === q.replace(/\s/g, ''));
+  if (match) return { type: 'single', record: match };
+
+  // City name only — may match the same name in several states
+  const cityMatches = townIndex.filter(r => normalize(r.city) === q);
+  if (cityMatches.length === 1) return { type: 'single', record: cityMatches[0] };
+  if (cityMatches.length > 1) return { type: 'ambiguous', matches: cityMatches };
+
+  // Partial match fallback — most prominent wins, same as before
+  let partial = mostProminent(townIndex.filter(r => normalize(r.search_key).startsWith(q) && r.service_status === 'Active'));
+  if (!partial) partial = mostProminent(townIndex.filter(r => normalize(r.search_key).startsWith(q)));
+  if (partial) return { type: 'single', record: partial };
+
+  return { type: 'none' };
+}
+
+// ── SCREEN TRANSITIONS ──
+function showMapScreen(record) {
+  const welcome = document.getElementById('screen-welcome');
+  const mapScreen = document.getElementById('screen-map');
+  welcome.classList.add('fade-out');
+  setTimeout(() => {
+    welcome.style.display = 'none';
+    mapScreen.classList.add('visible');
+    setTimeout(() => map.invalidateSize(), 100);
+    if (record) showResult(record);
+  }, 800);
+}
+
+function goBack() {
+  const welcome = document.getElementById('screen-welcome');
+  const mapScreen = document.getElementById('screen-map');
+  welcome.style.display = 'flex';
+  welcome.style.opacity = '0';
+  mapScreen.classList.remove('visible');
+  setTimeout(() => {
+    welcome.classList.remove('fade-out');
+    welcome.style.opacity = '';
+  }, 50);
+  clearHighlight();
+
+  // Reset search state so the next search starts clean
+  hidePicker();
+  document.getElementById('picker-list').innerHTML = '';
+  const cityInput = document.getElementById('city-input');
+  cityInput.value = '';
+  cityInput.focus();
+}
+
+// ── SAME-NAME PICKER ──
+function showPicker(matches, onSelect) {
+  const sorted = matches.slice().sort((a, b) => (b.total_town_population || 0) - (a.total_town_population || 0));
+  const list = document.getElementById('picker-list');
+  list.innerHTML = '';
+  sorted.forEach(r => {
+    const btn = document.createElement('button');
+    btn.className = 'picker-item';
+    const pop = r.total_town_population ? r.total_town_population.toLocaleString() + ' people' : 'population unknown';
+    btn.innerHTML = '<span class="picker-item-city">' + r.city + ', ' + r.state + '</span><span class="picker-item-pop">' + pop + '</span>';
+    btn.onclick = () => { hidePicker(); onSelect(r); };
+    list.appendChild(btn);
+  });
+  document.getElementById('picker-overlay').hidden = false;
+}
+
+function hidePicker() {
+  document.getElementById('picker-overlay').hidden = true;
+}
+
+// ── SEARCH ACTIONS ──
+async function doSearch() {
+  const query = document.getElementById('city-input').value.trim();
+  if (!query) return;
+  if (!townIndex) {
+    await loadTownIndex().catch(() => null);
+  }
+  const result = resolveQuery(query);
+  if (result.type === 'none') {
+    alert('City not found. Try "City, ST" format e.g. "Brainerd, MN"');
+    const input = document.getElementById('city-input');
+    input.focus();
+    input.select();
+    return;
+  }
+  if (result.type === 'ambiguous') {
+    showPicker(result.matches, showMapScreen);
+    return;
+  }
+  showMapScreen(result.record);
+}
+
+// Enter key support
+document.getElementById('city-input').addEventListener('keydown', e => { if (e.key === 'Enter') doSearch(); });
+
+// Select any existing text on focus so typing immediately overtypes it
+document.getElementById('city-input').addEventListener('focus', function() {
+  if (this.value) this.select();
+});
+
+// Preload town index in background
+loadTownIndex().catch(() => null);
+
+// Arriving from "View the IAC" (vs "Find Your Community") should drop
+// straight into the full map with every Service Center visible, skipping
+// the search-first welcome screen — the welcome screen still exists for
+// direct/search-first entry, and "← New Search" goes back to it.
+const startParams = new URLSearchParams(window.location.search);
+if (startParams.get('view') === 'map') {
+  document.getElementById('screen-welcome').style.display = 'none';
+  const mapScreen = document.getElementById('screen-map');
+  mapScreen.classList.add('visible');
+  setTimeout(() => {
+    map.invalidateSize();
+    // Coming from a Community map's "IAC Map" toggle: open at regional scale
+    // around that Community and highlight it, so the switch keeps your place.
+    const fromScid = startParams.get('scid');
+    if (fromScid && SC_LOCATIONS[fromScid]) {
+      const sc = SC_LOCATIONS[fromScid];
+      map.setView([sc.lat, sc.lng], 7, { animate: false });
+      highlightedScid = fromScid;
+      scMarkers[fromScid].setStyle({ fillColor: '#16a34a', radius: 12, weight: 3, color: '#fff' });
+      updateCommunityToggle();
+    }
+  }, 100);
+}
+</script>
+<div style="position:fixed;bottom:8px;left:8px;z-index:99999;background:#b45309;color:#fff;font:600 12px Arial;padding:5px 9px;border-radius:4px">PREVIEW: base map v10</div></body>
+</html>

@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Community Profile</title>
+  <style>
+    :root {
+      --green:       #2d6a2d;
+      --green-dark:  #1a4a1a;
+      --green-mid:   #3d8b3d;
+      --green-light: #e8f5e8;
+      --white:       #ffffff;
+      --text:        #1a2b1a;
+      --muted:       #5a6e5a;
+      --border:      #c0d8c0;
+      --bg:          #f0f7f0;
+      --accent:      #c8860a;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', Arial, sans-serif;
+           background: var(--bg); color: var(--text); font-size: 14px;
+           display: flex; flex-direction: row; min-height: 100vh; }
+
+    /* ── MAIN CONTENT — everything except the side nav, shrinks to make
+       room for it so nothing gets covered ── */
+    .main-content { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+
+    /* ── SIDE NAV — compact block pinned to the lower-right corner,
+       matching the neighborhood-map.html control bar's green gradient/style ── */
+    #side-nav {
+      position: fixed; bottom: 16px; right: 16px; z-index: 50;
+      width: 170px;
+      background: linear-gradient(180deg, #2e7d4f 0%, #1e5c39 100%);
+      border-radius: 10px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.35);
+      color: #fff;
+      display: flex; flex-direction: column;
+      padding: 12px 12px; gap: 8px;
+    }
+    .side-nav-title {
+      font-weight: 800; font-size: 12px; text-transform: uppercase;
+      letter-spacing: 0.6px; opacity: 0.8; margin-bottom: 2px;
+    }
+    .side-btn {
+      display: block; background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.35); border-radius: 6px;
+      padding: 9px 12px; font-size: 12px; font-weight: 700; color: #fff;
+      text-decoration: none; text-align: center; font-family: inherit;
+    }
+    .side-btn:hover { background: rgba(255,255,255,0.28); }
+
+    /* ── HEADER ── */
+    .header {
+      background: linear-gradient(160deg, var(--green-dark) 0%,
+                  var(--green-mid) 60%, #4a9e4a 100%);
+      padding: 24px 32px 20px; text-align: center;
+      border-bottom: 4px solid var(--accent);
+    }
+    .header h1 { font-size: clamp(20px,3.5vw,30px); font-weight: 800;
+                 color: #fff; line-height: 1.2; margin-bottom: 4px; }
+    .header .sc-label { font-size: 15px; font-style: italic; font-weight: 600;
+                        color: rgba(255,255,255,0.88); margin-bottom: 4px; }
+    .header .iac-label { font-size: 12px; color: rgba(255,255,255,0.65); }
+
+    /* ── NAV BAR (bottom of header) ── */
+    .nav-bar {
+      display: flex; justify-content: center; gap: 8px;
+      margin-top: 16px; flex-wrap: wrap;
+    }
+    .nav-btn {
+      padding: 7px 22px; border-radius: 5px; font-size: 12px;
+      font-weight: 700; text-decoration: none; border: none;
+      cursor: pointer; transition: 0.2s; letter-spacing: 0.5px;
+    }
+    .btn-iac  { background: #1a3a6e; color: #fff; }
+    .btn-sc   { background: #2d5a2d; color: #fff; border: 2px solid rgba(255,255,255,0.4); }
+    .btn-map  { background: rgba(255,255,255,0.2); color: #fff;
+                border: 2px solid rgba(255,255,255,0.4); }
+    .btn-comm { background: var(--accent); color: #fff; }
+    .nav-btn:hover { opacity: 0.85; transform: translateY(-1px); }
+
+    /* ── MAIN GRID ── */
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      max-width: 1100px; margin: 0 auto;
+    }
+    @media (max-width: 700px) { .grid { grid-template-columns: 1fr; } }
+    .cell {
+      padding: 22px 24px;
+      border: 1px solid var(--border);
+      background: var(--white);
+    }
+    .cell.tl { border-right: 2px solid var(--border);
+                border-bottom: 2px solid var(--border); }
+    .cell.tr { border-bottom: 2px solid var(--border); }
+    .cell.bl { border-right: 2px solid var(--border); }
+
+    .cell-title {
+      font-size: 13px; font-weight: 800; color: var(--green-dark);
+      text-transform: uppercase; letter-spacing: 0.7px;
+      margin-bottom: 12px; padding-bottom: 8px;
+      border-bottom: 2px solid var(--green-light);
+    }
+
+    /* ── TOP-LEFT: VISION ── */
+    .vision-tagline {
+      font-size: 16px; font-weight: 700; color: var(--green-dark);
+      margin-bottom: 10px; line-height: 1.3;
+    }
+    .vision-body {
+      font-size: 13px; color: var(--muted); line-height: 1.7;
+    }
+    .stats-row {
+      display: flex; gap: 16px; margin-top: 14px; flex-wrap: wrap;
+    }
+    .stat-chip {
+      background: var(--green-light); border-radius: 6px;
+      padding: 6px 12px; font-size: 12px;
+      border: 1px solid var(--border);
+    }
+    .stat-chip b { color: var(--green-dark); display: block;
+                   font-size: 16px; font-weight: 800; }
+
+    /* ── TOP-RIGHT: GALLERY ── */
+    .gallery-wrap {
+      position: relative; background: #111; border-radius: 6px;
+      overflow: hidden; user-select: none; margin-bottom: 8px;
+    }
+    .gallery-wrap img {
+      width: 100%; height: 240px; object-fit: cover;
+      display: block; transition: opacity 0.3s;
+    }
+    .gallery-label {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      background: linear-gradient(transparent, rgba(0,0,0,0.65));
+      color: #fff; padding: 24px 12px 10px;
+      font-size: 12px; font-style: italic; line-height: 1.4;
+    }
+    .gallery-counter {
+      position: absolute; top: 8px; right: 10px;
+      background: rgba(0,0,0,0.5); color: #fff;
+      font-size: 10px; font-weight: 700;
+      padding: 2px 8px; border-radius: 10px;
+    }
+    .gal-btn {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      background: rgba(255,255,255,0.2); border: none;
+      color: #fff; font-size: 28px; font-weight: 200;
+      width: 36px; height: 36px; border-radius: 50%;
+      cursor: pointer; transition: 0.2s;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .gal-btn:hover { background: rgba(255,255,255,0.38); }
+    #gal-prev { left: 8px; }
+    #gal-next { right: 8px; }
+    .gallery-dots {
+      display: flex; justify-content: center; gap: 5px; margin-top: 6px;
+    }
+    .dot { width: 7px; height: 7px; border-radius: 50%;
+           background: var(--border); border: none; cursor: pointer; }
+    .dot.active { background: var(--green-dark); }
+
+    /* ── BOTTOM-LEFT: COMMUNITY PROFILE ── */
+    .profile-section { margin-bottom: 14px; }
+    .profile-section h4 {
+      font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px;
+      color: var(--muted); font-weight: 700; margin-bottom: 6px;
+    }
+    .profile-val { font-size: 13px; color: var(--text); font-weight: 500; }
+    .profile-list { list-style: none; margin: 0; padding: 0; }
+    .profile-list li {
+      font-size: 13px; padding: 3px 0;
+      border-bottom: 1px solid var(--green-light);
+    }
+    .profile-list li a { color: var(--accent); text-decoration: underline; }
+    .profile-list li:last-child { border-bottom: none; }
+    .tbd { color: var(--muted); font-style: italic; font-size: 12px; }
+
+    /* ── BOTTOM-RIGHT: VIABILITY CALCULATOR ── */
+    .calc-title {
+      font-size: 12px; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.6px; color: var(--green-dark);
+      text-align: center; margin-bottom: 10px;
+    }
+    .calc-table { width: 100%; border-collapse: collapse; font-size: 11px; }
+    .calc-table thead th {
+      background: var(--green-dark); color: #fff;
+      padding: 6px 8px; text-align: center; font-weight: 700;
+      font-size: 10px; letter-spacing: 0.3px;
+    }
+    .calc-table thead th:first-child { text-align: left; width: 36%; }
+    .calc-table .group-row td {
+      background: var(--green-light); color: var(--green-dark);
+      font-weight: 700; font-size: 10px; text-transform: uppercase;
+      padding: 5px 8px; letter-spacing: 0.4px;
+      border-top: 1px solid var(--border);
+    }
+    .calc-table tbody td {
+      padding: 6px 8px; border-bottom: 1px solid var(--green-light);
+      text-align: center; color: var(--muted);
+      font-style: italic; font-size: 11px;
+    }
+    .calc-table tbody td:first-child { text-align: left;
+      color: var(--text); font-style: normal; font-weight: 500; }
+    .score-final {
+      background: var(--green-dark); color: #fff; border-radius: 6px;
+      padding: 10px; text-align: center; margin-top: 10px;
+    }
+    .score-final .label { font-size: 10px; text-transform: uppercase;
+                           letter-spacing: 0.5px; opacity: 0.75; }
+    .score-final .value { font-size: 24px; font-weight: 800; margin: 2px 0; }
+
+    /* ── LANDFORM TABLE ── */
+    .lf-wrap { margin-top: 12px; }
+    .lf-row {
+      display: flex; align-items: center; gap: 8px;
+      padding: 4px 0; border-bottom: 1px solid var(--green-light);
+      font-size: 12px;
+    }
+    .lf-row:last-child { border-bottom: none; }
+    .lf-name { width: 130px; flex-shrink: 0; color: var(--text); }
+    .lf-bar-bg { flex: 1; background: var(--border); border-radius: 3px;
+                 height: 8px; overflow: hidden; }
+    .lf-bar-fill { height: 100%; background: var(--green-mid);
+                   border-radius: 3px; }
+    .lf-pct { width: 40px; text-align: right; color: var(--green-dark);
+              font-weight: 700; }
+
+    /* ── FOOTER ── */
+    .footer {
+      text-align: center; font-size: 11px; color: var(--muted);
+      padding: 12px; background: var(--white);
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+<div class="main-content">
+
+<!-- HEADER — populated by JS -->
+<div class="header">
+  <h1 id="hdr-town">Loading...</h1>
+  <div class="sc-label" id="hdr-sc"></div>
+  <div class="iac-label">Of the Minneapolis-St Paul Information Age Community</div>
+</div>
+
+<!-- 2×2 GRID -->
+<div class="grid">
+
+  <!-- TOP-LEFT: Vision & Description -->
+  <div class="cell tl">
+    <div class="cell-title" id="vision-heading">What Makes This A Great Place to Live</div>
+    <div class="vision-tagline" id="vision-tagline"></div>
+    <div class="vision-body"   id="vision-body"></div>
+  </div>
+
+  <!-- TOP-RIGHT: Gallery -->
+  <div class="cell tr">
+    <div class="cell-title">Photo Gallery</div>
+    <div class="gallery-wrap">
+      <img id="gal-img" src="" alt=""/>
+      <div class="gallery-counter" id="gal-counter">1 of 5</div>
+      <div class="gallery-label" id="gal-caption"></div>
+      <button class="gal-btn" id="gal-prev" onclick="galNav(-1)">&#8249;</button>
+      <button class="gal-btn" id="gal-next" onclick="galNav(1)">&#8250;</button>
+    </div>
+    <div class="gallery-dots" id="gal-dots"></div>
+  </div>
+
+  <!-- BOTTOM-LEFT: Community Profile -->
+  <div class="cell bl">
+    <div class="cell-title">Community Profile</div>
+
+    <div class="profile-section" id="pop-section">
+      <h4>Population</h4>
+      <div class="profile-val" id="prof-pop">—</div>
+    </div>
+
+    <div class="profile-section" id="county-section">
+      <h4>County</h4>
+      <div class="profile-val" id="prof-county">—</div>
+    </div>
+
+    <div class="profile-section" id="density-section">
+      <h4>Population Density</h4>
+      <div class="profile-val" id="prof-density">—</div>
+    </div>
+
+    <div class="profile-section" id="landform-section">
+      <h4>Land Cover</h4>
+      <div class="lf-wrap" id="lf-wrap"></div>
+    </div>
+
+    <div class="profile-section">
+      <h4>Major Employers</h4>
+      <ul class="profile-list" id="employers">
+        <li><span class="tbd">Data coming soon</span></li>
+      </ul>
+    </div>
+
+    <div class="profile-section">
+      <h4>Meetings &amp; Schedule</h4>
+      <ul class="profile-list" id="meetings">
+        <li><span class="tbd">Data coming soon</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- BOTTOM-RIGHT: Viability Calculator -->
+  <div class="cell br">
+    <div class="calc-title">Community Viability Calculator</div>
+    <table class="calc-table">
+      <thead>
+        <tr>
+          <th>Criteria</th>
+          <th>% Values</th>
+          <th>Score</th>
+          <th>Sub Index</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="group-row"><td colspan="4">Ecology</td></tr>
+        <tr><td>Environment</td><td>—</td><td>—</td><td rowspan="5" style="vertical-align:middle;font-weight:700;color:var(--green-dark);font-style:normal;">TBD</td></tr>
+        <tr><td>Vegetation</td><td>—</td><td>—</td></tr>
+        <tr><td>Soils</td><td>—</td><td>—</td></tr>
+        <tr><td>Eco Mgmt</td><td>—</td><td>—</td></tr>
+        <tr><td>Energy</td><td>—</td><td>—</td></tr>
+        <tr class="group-row"><td colspan="4">Infrastructure</td></tr>
+        <tr><td>San &amp; Storm Sewer</td><td>—</td><td>—</td><td rowspan="5" style="vertical-align:middle;font-weight:700;color:var(--green-dark);font-style:normal;">TBD</td></tr>
+        <tr><td>Water</td><td>—</td><td>—</td></tr>
+        <tr><td>Roads &amp; Bridges</td><td>—</td><td>—</td></tr>
+        <tr><td>Transportation</td><td>—</td><td>—</td></tr>
+        <tr><td>Broadband</td><td>—</td><td>—</td></tr>
+        <tr class="group-row"><td colspan="4">Services — Physical</td></tr>
+        <tr><td>Education K-12</td><td>—</td><td>—</td><td rowspan="5" style="vertical-align:middle;font-weight:700;color:var(--green-dark);font-style:normal;">TBD</td></tr>
+        <tr><td>Hospitals / LTC</td><td>—</td><td>—</td></tr>
+        <tr><td>Police / Fire</td><td>—</td><td>—</td></tr>
+        <tr><td>Media</td><td>—</td><td>—</td></tr>
+        <tr><td>Physicians</td><td>—</td><td>—</td></tr>
+        <tr class="group-row"><td colspan="4">Services — Virtual</td></tr>
+        <tr><td>Dist Learning</td><td>—</td><td>—</td><td rowspan="3" style="vertical-align:middle;font-weight:700;color:var(--green-dark);font-style:normal;">TBD</td></tr>
+        <tr><td>e-Commerce</td><td>—</td><td>—</td></tr>
+        <tr><td>State of Art</td><td>—</td><td>—</td></tr>
+        <tr class="group-row"><td colspan="4">Demographics</td></tr>
+        <tr><td>Pop Trends</td><td>—</td><td>—</td><td rowspan="5" style="vertical-align:middle;font-weight:700;color:var(--green-dark);font-style:normal;">TBD</td></tr>
+        <tr><td>Age Curve</td><td>—</td><td>—</td></tr>
+        <tr><td>Housing</td><td>—</td><td>—</td></tr>
+        <tr><td>Business Mix</td><td>—</td><td>—</td></tr>
+        <tr><td>Wages</td><td>—</td><td>—</td></tr>
+        <tr class="group-row"><td colspan="4">Economy</td></tr>
+        <tr><td>Main Street</td><td>—</td><td>—</td><td rowspan="4" style="vertical-align:middle;font-weight:700;color:var(--green-dark);font-style:normal;">TBD</td></tr>
+        <tr><td>Retail</td><td>—</td><td>—</td></tr>
+        <tr><td>Industry</td><td>—</td><td>—</td></tr>
+        <tr><td>Occupations</td><td>—</td><td>—</td></tr>
+        <tr class="group-row"><td colspan="4">Management</td></tr>
+        <tr><td>Leadership</td><td>—</td><td>—</td><td rowspan="4" style="vertical-align:middle;font-weight:700;color:var(--green-dark);font-style:normal;">TBD</td></tr>
+        <tr><td>Vision &amp; Metrics</td><td>—</td><td>—</td></tr>
+        <tr><td>Voting</td><td>—</td><td>—</td></tr>
+        <tr><td>Identity</td><td>—</td><td>—</td></tr>
+      </tbody>
+    </table>
+    <div class="score-final">
+      <div class="label">Community Viability Index Score</div>
+      <div class="value">TBD</div>
+    </div>
+  </div>
+
+</div><!-- /grid -->
+
+<!-- BOTTOM NAV BAR — matching John's mock-up -->
+<div class="nav-bar" style="background:var(--green-dark); padding:10px 16px;
+     justify-content:center; gap:8px; display:flex; flex-wrap:wrap;">
+  <a id="btn-iac"  href="iac_map.html"          class="nav-btn btn-iac">IAC</a>
+  <a id="btn-sc"   href="#"                      class="nav-btn btn-sc">SC</a>
+  <a id="btn-map"  href="#"                      class="nav-btn btn-map">← Map</a>
+  <a id="btn-comm" href="../community-profile.html" class="nav-btn btn-comm">Community</a>
+</div>
+
+<div class="footer">
+  Information Age Community · Tele-Commuter Resources ·
+</div>
+
+</div><!-- /main-content -->
+
+<!-- SIDE NAV -->
+<div id="side-nav">
+  <div class="side-nav-title">Navigate</div>
+  <a id="side-map"  class="side-btn" href="#">← Back to the Community Map</a>
+  <a id="side-lens" class="side-btn" href="#">← Back to the Community Page</a>
+  <a class="side-btn" href="../iac_home.html">IAC Home</a>
+</div>
+
+<script>
+// ── Read URL params ───────────────────────────────────────────
+const params = new URLSearchParams(window.location.search);
+const zip    = params.get('zip') || '56468';
+const scid   = params.get('scid') || '';
+
+// ── Load community data ───────────────────────────────────────
+fetch('community_data.json')
+  .then(r => r.json())
+  .then(data => init(data))
+  .catch(() => {
+    document.getElementById('hdr-town').textContent = 'Data Unavailable';
+  });
+
+function init(DATA) {
+  const c = DATA[zip];
+  if (c) {
+    initFound(c);
+  } else {
+    initMissing();
+  }
+}
+
+function wireNav(navScid) {
+  document.getElementById('btn-sc').href  = `../portal.html?scid=${navScid}&zip=${zip}`;
+  document.getElementById('btn-comm').href= `../community-profile.html?scid=${navScid}&zip=${zip}`;
+  document.getElementById('side-lens').href = `../portal.html?scid=${navScid}&zip=${zip}`;
+
+  // The map should always come back highlighting the trade center, not
+  // whichever neighborhood we just visited — so look up the SC's own
+  // anchor ZIP rather than reusing the current page's zip.
+  const mapHref = anchorZip =>
+    `files/neighborhood-map.html?scid=${navScid}&zip=${anchorZip}&view=neighborhood`;
+  document.getElementById('btn-map').href  = mapHref(zip);
+  document.getElementById('side-map').href = mapHref(zip);
+  fetch('files/sc_locations.json')
+    .then(r => r.json())
+    .then(loc => {
+      const anchorZip = loc[navScid]?.anchor_zip;
+      if (anchorZip) {
+        document.getElementById('btn-map').href  = mapHref(anchorZip);
+        document.getElementById('side-map').href = mapHref(anchorZip);
+      }
+    })
+    .catch(() => { /* keep the zip-based fallback already wired above */ });
+}
+
+// Zip isn't in community_data.json at all — resolve the town from the
+// authoritative service_centers.json instead of ever falling back to
+// another town's full record.
+function initMissing() {
+  document.getElementById('vision-tagline').textContent = '';
+  document.getElementById('vision-body').textContent = 'Profile data coming soon.';
+  ['pop-section', 'county-section', 'density-section', 'landform-section']
+    .forEach(id => { document.getElementById(id).style.display = 'none'; });
+  wireNav(scid);
+
+  fetch('files/service_centers.json')
+    .then(r => r.json())
+    .then(SC_DATA => {
+      const sc = SC_DATA[scid];
+      const zipInfo = sc && sc.zips.find(z => z.zip === zip);
+      const town = zipInfo ? zipInfo.town : 'This Community';
+      const scName = sc ? sc.name.replace(' Service Center', '') : '';
+
+      document.title = `Profile — ${town}`;
+      document.getElementById('hdr-town').textContent = `Welcome to The Town of ${town}`;
+      document.getElementById('hdr-sc').textContent = scName ? `A Neighborhood in the ${scName} Service Center` : '';
+      document.getElementById('vision-heading').textContent = `What Makes ${town} A Great Place to Live`;
+    })
+    .catch(() => {
+      document.getElementById('hdr-town').textContent = 'Profile Data Coming Soon';
+    });
+}
+
+function initFound(c) {
+  // Header
+  document.title = `Profile — ${c.town}, ${c.state}`;
+  document.getElementById('hdr-town').textContent = `Welcome to The Town of ${c.town}`;
+  document.getElementById('hdr-sc').textContent   = `A Neighborhood in the ${c.sc_name} Service Center`;
+
+  // Nav links
+  wireNav(c.scid);
+
+  // Vision section
+  document.getElementById('vision-heading').textContent =
+    `What Makes ${c.town} A Great Place to Live`;
+
+  const tagline = c.tagline || '';
+  const vision  = [c.vision1, c.vision2].filter(v => v && v !== 'nan').join(' ');
+  document.getElementById('vision-tagline').textContent = tagline;
+  document.getElementById('vision-body').textContent =
+    vision || 'Vision statement coming soon.';
+
+  // Profile pop — sparse records (added from service_centers.json, no
+  // community survey data yet) may have null county/density/landform
+  document.getElementById('pop-section').style.display = '';
+  document.getElementById('county-section').style.display = '';
+  document.getElementById('density-section').style.display = '';
+  document.getElementById('prof-pop').textContent =
+    (c.population != null) ? c.population.toLocaleString() + ' residents' : '—';
+  document.getElementById('prof-county').textContent =
+    c.county ? c.county + ' County' : '—';
+  document.getElementById('prof-density').textContent =
+    (c.density != null) ? c.density.toFixed(1) + ' per sq mi' : '—';
+
+  // Land cover — hide the whole card when this record has no landform data
+  const landformSection = document.getElementById('landform-section');
+  const lfWrap = document.getElementById('lf-wrap');
+  lfWrap.innerHTML = '';
+  if (c.landform) {
+    landformSection.style.display = '';
+    const total  = c.total_acres || 1;
+    const sorted = Object.entries(c.landform).sort((a,b) => b[1]-a[1]);
+    sorted.forEach(([name, acres]) => {
+      const pct = Math.round(acres / total * 100);
+      if (pct < 1 && acres < 100) return;
+      lfWrap.innerHTML += `
+        <div class="lf-row">
+          <span class="lf-name">${name}</span>
+          <div class="lf-bar-bg">
+            <div class="lf-bar-fill" style="width:${Math.min(pct,100)}%"></div>
+          </div>
+          <span class="lf-pct">${pct}%</span>
+        </div>`;
+    });
+  } else {
+    landformSection.style.display = 'none';
+  }
+
+  // Gallery: no real photos of the towns yet. The old random stock images
+  // (picsum.photos) were captioned as the town, which was misleading, so show
+  // a neutral placeholder until curated photos are added.
+  const esc = t => String(t).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  const placeholder = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="540" viewBox="0 0 900 540">` +
+    `<rect width="900" height="540" fill="#e8efe9"/>` +
+    `<path d="M0 420 L180 300 L300 380 L470 240 L640 360 L760 290 L900 370 L900 540 L0 540 Z" fill="#c9d8cc"/>` +
+    `<circle cx="720" cy="140" r="46" fill="#d6e3d8"/>` +
+    `<text x="450" y="235" text-anchor="middle" font-family="Arial, sans-serif" font-size="34" fill="#2e5e3a">${esc(c.town)}, ${esc(c.state)}</text>` +
+    `<text x="450" y="280" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#4d7a59">Community photos coming soon</text>` +
+    `</svg>`);
+  const photos = [
+    { src: placeholder,
+      cap: `${c.town}, ${c.state}: a community in the ${c.sc_name} Service Center.` },
+  ];
+
+  let cur = 0;
+  const imgEl  = document.getElementById('gal-img');
+  const capEl  = document.getElementById('gal-caption');
+  const cntEl  = document.getElementById('gal-counter');
+  const dotsEl = document.getElementById('gal-dots');
+
+  photos.forEach((_,i) => {
+    const btn = document.createElement('button');
+    btn.className = 'dot' + (i===0?' active':'');
+    btn.onclick = () => { cur = i; show(i); };
+    dotsEl.appendChild(btn);
+  });
+
+  function show(i) {
+    imgEl.src    = photos[i].src;
+    capEl.textContent = photos[i].cap;
+    cntEl.textContent = `${i+1} of ${photos.length}`;
+    document.querySelectorAll('.dot').forEach((d,j) =>
+      d.classList.toggle('active', j===i));
+  }
+
+  if (photos.length < 2) {
+    document.getElementById('gal-prev').style.display = 'none';
+    document.getElementById('gal-next').style.display = 'none';
+    dotsEl.style.display = 'none';
+  }
+
+  window.galNav = dir => {
+    cur = (cur + dir + photos.length) % photos.length;
+    show(cur);
+  };
+
+  document.addEventListener('keydown', e => {
+    if (e.key==='ArrowLeft')  galNav(-1);
+    if (e.key==='ArrowRight') galNav(1);
+  });
+
+  show(0);
+
+  // Auto-advance
+  let timer = setInterval(()=>galNav(1), 5000);
+  document.querySelector('.gallery-wrap').addEventListener('mouseenter',
+    ()=>clearInterval(timer));
+  document.querySelector('.gallery-wrap').addEventListener('mouseleave',
+    ()=>{ timer = setInterval(()=>galNav(1),5000); });
+}
+</script>
+<div style="position:fixed;bottom:8px;left:8px;z-index:99999;background:#b45309;color:#fff;font:600 12px Arial;padding:5px 9px;border-radius:4px">PREVIEW: base map v10</div></body>
+</html>
